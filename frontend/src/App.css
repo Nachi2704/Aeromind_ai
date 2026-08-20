@@ -1,0 +1,394 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  background: #f4f7fa;
+  color: #17202b;
+}
+
+button,
+select {
+  font-family: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 32px;
+  max-width: 1500px;
+  margin: auto;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: -0.5px;
+}
+
+.header p {
+  margin: 6px 0 0;
+  color: #6b7785;
+  font-size: 14px;
+}
+
+.demo-badge {
+  border: 1px solid #d5dce5;
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-size: 11px;
+  color: #657181;
+  background: white;
+}
+
+/* CONTROLS */
+
+.flight-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label {
+  font-size: 12px;
+  color: #697687;
+  font-weight: 600;
+}
+
+.input-group select {
+  height: 48px;
+  border: 1px solid #d5dce5;
+  border-radius: 10px;
+  padding: 0 13px;
+  background: white;
+  font-size: 14px;
+  color: #17202b;
+}
+
+.briefing-button {
+  height: 48px;
+  align-self: end;
+  border: none;
+  border-radius: 10px;
+  padding: 0 22px;
+  background: #172331;
+  color: white;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.briefing-button:hover {
+  background: #263646;
+}
+
+/* GRID */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #dce2e9;
+  border-radius: 14px;
+  padding: 19px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.card-header h2 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.card-header span {
+  font-size: 11px;
+  color: #778493;
+}
+
+/* WEATHER */
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.metric {
+  border: 1px solid #e2e7ed;
+  border-radius: 10px;
+  padding: 13px;
+}
+
+.metric p {
+  margin: 0;
+  font-size: 11px;
+  color: #788493;
+}
+
+.metric strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 22px;
+}
+
+.metric small {
+  font-size: 11px;
+  color: #788493;
+}
+
+/* RISK */
+
+.risk-content {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.risk-circle {
+  width: 125px;
+  height: 125px;
+  min-width: 125px;
+  border-radius: 50%;
+  border: 10px solid #c6943f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.risk-circle strong {
+  font-size: 31px;
+}
+
+.risk-circle span {
+  font-size: 10px;
+  color: #778493;
+}
+
+.muted {
+  color: #73808f;
+  font-size: 12px;
+}
+
+.risk-title {
+  margin: 5px 0 10px;
+  font-size: 18px;
+}
+
+.description {
+  color: #657181;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* NOTAM */
+
+.alert {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e7ebef;
+}
+
+.alert:last-child {
+  border-bottom: none;
+}
+
+.alert strong {
+  font-size: 13px;
+}
+
+.alert p {
+  margin: 3px 0 0;
+  font-size: 11px;
+  color: #73808f;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  min-width: 9px;
+  border-radius: 50%;
+  margin-top: 4px;
+}
+
+.amber {
+  background: #c6943f;
+}
+
+.green {
+  background: #5c9871;
+}
+
+.red {
+  background: #c85a5a;
+}
+
+/* MAP */
+
+.map {
+  height: 190px;
+  border-radius: 11px;
+  background:
+    linear-gradient(
+      145deg,
+      transparent 48%,
+      #cbd3dc 49%,
+      transparent 50%
+    ),
+    linear-gradient(
+      35deg,
+      transparent 48%,
+      #d8dee6 49%,
+      transparent 50%
+    ),
+    #eef2f5;
+  position: relative;
+  overflow: hidden;
+}
+
+.route-line {
+  position: absolute;
+  left: 17%;
+  right: 17%;
+  top: 50%;
+  height: 2px;
+  background: #607589;
+  transform: rotate(-12deg);
+}
+
+.airport-marker {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.airport-marker span {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.departure-marker {
+  background: #c85a5a;
+  left: 16%;
+  top: 51%;
+}
+
+.departure-marker span {
+  left: -5px;
+  top: 16px;
+}
+
+.destination-marker {
+  background: #5c9871;
+  right: 16%;
+  top: 39%;
+}
+
+.destination-marker span {
+  right: -5px;
+  bottom: 16px;
+}
+
+/* INFO */
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #e7ebef;
+  font-size: 12px;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row strong {
+  font-weight: 650;
+}
+
+/* LOWER */
+
+.lower-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+/* STATUS */
+
+.system-status {
+  margin-top: 16px;
+  font-size: 12px;
+  color: #6f7c8b;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .dashboard-grid,
+  .lower-grid,
+  .flight-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .weather-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .app {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 500px) {
+  .header {
+    display: block;
+  }
+
+  .demo-badge {
+    display: inline-block;
+    margin-top: 12px;
+  }
+
+  .weather-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .risk-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

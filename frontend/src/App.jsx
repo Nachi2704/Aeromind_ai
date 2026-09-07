@@ -1,5 +1,7 @@
 import { useState } from "react";
 import "./App.css";
+import Header from "./components/Header"; 
+import FlightSelector from "./components/FlightSelector";
 
 function App() {
   const [departure, setDeparture] = useState("VABB");
@@ -29,42 +31,14 @@ function App() {
       </header>
 
       {/* FLIGHT SELECTION */}
-      <section className="flight-controls">
-        <div className="input-group">
-          <label>Departure</label>
-
-          <select
-            value={departure}
-            onChange={(e) => setDeparture(e.target.value)}
-          >
-            <option value="VABB">VABB · Mumbai</option>
-            <option value="VIDP">VIDP · Delhi</option>
-            <option value="VOBL">VOBL · Bengaluru</option>
-          </select>
-        </div>
-
-        <div className="input-group">
-          <label>Destination</label>
-
-          <select
-            value={destination}
-            onChange={(e) => setDestination(e.target.value)}
-          >
-            <option value="VIDP">VIDP · Delhi</option>
-            <option value="VABB">VABB · Mumbai</option>
-            <option value="VOBL">VOBL · Bengaluru</option>
-          </select>
-        </div>
-
-        <button
-          className="briefing-button"
-          onClick={generateBriefing}
-        >
-          {briefingGenerated
-            ? "Briefing Generated ✓"
-            : "Generate Pre-Flight Briefing"}
-        </button>
-      </section>
+<FlightSelector
+  departure={departure}
+  destination={destination}
+  setDeparture={setDeparture}
+  setDestination={setDestination}
+  generateBriefing={generateBriefing}
+  briefingGenerated={briefingGenerated}
+/>
 
       {/* MAIN GRID */}
       <main className="dashboard-grid">

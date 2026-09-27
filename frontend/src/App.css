@@ -1,219 +1,485 @@
+/* =====================================================
+   AEROMIND AI — CLEAN DASHBOARD
+   Simple • Structured • Professional
+   ===================================================== */
+
 * {
   box-sizing: border-box;
 }
 
-body {
+html,
+body,
+#root {
   margin: 0;
-  font-family: Inter, Arial, sans-serif;
-  background: #f4f7fa;
+  min-height: 100%;
+}
+
+body {
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  background: #f5f7fa;
   color: #17202b;
 }
 
 button,
-select {
+select,
+input {
   font-family: inherit;
 }
 
+
+/* =====================================================
+   MAIN APP
+   ===================================================== */
+
 .app {
-  min-height: 100vh;
-  padding: 32px;
-  max-width: 1500px;
-  margin: auto;
+  width: 100%;
+  max-width: 1380px;
+
+  margin: 0 auto;
+
+  padding: 28px 30px 45px;
 }
 
-/* HEADER */
+
+/* =====================================================
+   HEADER
+   ===================================================== */
 
 .header {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 28px;
+
+  min-height: 70px;
+
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid #dfe4ea;
 }
 
 .header h1 {
   margin: 0;
+
+  color: #17202b;
+
   font-size: 30px;
-  letter-spacing: -0.5px;
+  font-weight: 700;
+
+  letter-spacing: -0.8px;
 }
 
 .header p {
-  margin: 6px 0 0;
-  color: #6b7785;
-  font-size: 14px;
+  margin: 5px 0 0;
+
+  color: #718096;
+
+  font-size: 12px;
 }
 
 .demo-badge {
-  border: 1px solid #d5dce5;
+  padding: 6px 11px;
+
+  border: 1px solid #d6dde5;
   border-radius: 20px;
-  padding: 7px 12px;
-  font-size: 11px;
-  color: #657181;
-  background: white;
-}
 
-/* CONTROLS */
+  background: #ffffff;
 
-.flight-controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 14px;
-  margin-bottom: 22px;
-}
+  color: #687687;
 
-.input-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.input-group label {
-  font-size: 12px;
-  color: #697687;
+  font-size: 10px;
   font-weight: 600;
 }
 
-.input-group select {
-  height: 48px;
-  border: 1px solid #d5dce5;
-  border-radius: 10px;
-  padding: 0 13px;
-  background: white;
-  font-size: 14px;
-  color: #17202b;
+
+/* =====================================================
+   USER BAR
+   ===================================================== */
+
+.user-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+  padding: 10px 14px;
+
+  border: 1px solid #dfe4ea;
+  border-radius: 9px;
+
+  background: #ffffff;
 }
 
-.briefing-button {
-  height: 48px;
-  align-self: end;
-  border: none;
-  border-radius: 10px;
-  padding: 0 22px;
-  background: #172331;
-  color: white;
-  font-weight: 650;
+.user-bar > div {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+.user-bar span {
+  color: #7a8795;
+  font-size: 10px;
+}
+
+.user-bar strong {
+  color: #334155;
+  font-size: 11px;
+}
+
+.user-bar small {
+  color: #7a8795;
+  font-size: 10px;
+}
+
+.logout-button {
+  padding: 7px 13px;
+
+  border: 1px solid #cfd7e0;
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  color: #445365;
+
+  font-size: 10px;
+  font-weight: 600;
+
   cursor: pointer;
 }
 
-.briefing-button:hover {
+.logout-button:hover {
+  background: #f4f6f8;
+}
+
+
+/* =====================================================
+   FLIGHT SELECTOR
+   ===================================================== */
+
+.flight-selector {
+  margin-bottom: 18px;
+}
+
+.flight-selector .card-header {
+  align-items: flex-start;
+}
+
+.selector-subtitle {
+  margin: 4px 0 0;
+
+  color: #718096;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.flight-selector-form {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    230px;
+
+  align-items: end;
+
+  gap: 14px;
+
+  margin-top: 18px;
+}
+
+.selector-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.selector-group label {
+  color: #59697a;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.selector-group select {
+  width: 100%;
+  height: 44px;
+
+  padding: 0 12px;
+
+  border: 1px solid #d2dae3;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #263442;
+
+  font-size: 12px;
+
+  outline: none;
+}
+
+.selector-group select:focus {
+  border-color: #7b8a9a;
+
+  box-shadow:
+    0 0 0 3px rgba(100, 116, 139, 0.08);
+}
+
+.generate-button {
+  width: 100%;
+  height: 44px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #172331;
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 650;
+
+  cursor: pointer;
+}
+
+.generate-button:hover {
   background: #263646;
 }
 
-/* GRID */
-
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 16px;
+.generate-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
+.selector-footer {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  margin-top: 15px;
+  padding-top: 12px;
+
+  border-top: 1px solid #e4e8ed;
+
+  color: #7a8795;
+
+  font-size: 10px;
+}
+
+.selector-footer strong {
+  color: #405064;
+  font-size: 11px;
+}
+
+.selector-footer span:last-child {
+  margin-left: auto;
+}
+
+
+/* =====================================================
+   COMMON CARD
+   ===================================================== */
+
 .card {
-  background: white;
+  min-width: 0;
+
+  padding: 17px;
+
+  background: #ffffff;
+
   border: 1px solid #dce2e9;
-  border-radius: 14px;
-  padding: 19px;
+  border-radius: 11px;
+
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.025);
 }
 
 .card-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 14px;
 }
 
 .card-header h2 {
-  font-size: 15px;
   margin: 0;
+
+  color: #263442;
+
+  font-size: 14px;
+  font-weight: 650;
 }
 
 .card-header span {
-  font-size: 11px;
   color: #778493;
+
+  font-size: 9px;
+  font-weight: 600;
+
+  letter-spacing: 0.4px;
 }
 
-/* WEATHER */
+.description {
+  margin: 0;
+
+  color: #697787;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+
+/* =====================================================
+   MAIN DASHBOARD GRID
+   ===================================================== */
+
+.dashboard-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 16px;
+
+  align-items: start;
+}
+
+
+/*
+   Make Route Map and Route Intelligence
+   use full dashboard width.
+*/
+
+.dashboard-grid > :nth-child(7),
+.dashboard-grid > :nth-child(8) {
+  grid-column: 1 / -1;
+}
+
+
+/* =====================================================
+   WEATHER
+   ===================================================== */
 
 .weather-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 9px;
 }
 
 .metric {
-  border: 1px solid #e2e7ed;
-  border-radius: 10px;
-  padding: 13px;
+  min-width: 0;
+
+  padding: 12px 10px;
+
+  border: 1px solid #e1e6ec;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  text-align: center;
 }
 
 .metric p {
   margin: 0;
-  font-size: 11px;
+
   color: #788493;
+
+  font-size: 9px;
 }
 
 .metric strong {
   display: block;
-  margin-top: 6px;
-  font-size: 22px;
+
+  margin-top: 7px;
+
+  color: #273442;
+
+  font-size: 19px;
+  line-height: 1.1;
 }
 
 .metric small {
-  font-size: 11px;
-  color: #788493;
+  display: block;
+
+  margin-top: 5px;
+
+  color: #7c8896;
+
+  font-size: 9px;
 }
 
-/* RISK */
+
+/* =====================================================
+   RISK
+   ===================================================== */
 
 .risk-content {
   display: flex;
   align-items: center;
-  gap: 22px;
+
+  gap: 18px;
 }
 
 .risk-circle {
-  width: 125px;
-  height: 125px;
-  min-width: 125px;
-  border-radius: 50%;
-  border: 10px solid #c6943f;
+  width: 105px;
+  height: 105px;
+
+  flex-shrink: 0;
+
   display: flex;
-  justify-content: center;
-  align-items: center;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border: 8px solid #d3a458;
+  border-radius: 50%;
 }
 
 .risk-circle strong {
-  font-size: 31px;
+  color: #263442;
+
+  font-size: 27px;
+  line-height: 1;
 }
 
 .risk-circle span {
-  font-size: 10px;
-  color: #778493;
+  margin-top: 4px;
+
+  color: #788493;
+
+  font-size: 9px;
 }
 
-.muted {
-  color: #73808f;
-  font-size: 12px;
-}
 
-.risk-title {
-  margin: 5px 0 10px;
-  font-size: 18px;
-}
-
-.description {
-  color: #657181;
-  font-size: 12px;
-  line-height: 1.6;
-  margin: 0;
-}
-
-/* NOTAM */
+/* =====================================================
+   NOTAMS
+   ===================================================== */
 
 .alert {
   display: flex;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid #e7ebef;
+
+  gap: 9px;
+
+  padding: 10px 0;
+
+  border-bottom: 1px solid #e6eaee;
 }
 
 .alert:last-child {
@@ -221,21 +487,29 @@ select {
 }
 
 .alert strong {
-  font-size: 13px;
+  color: #334155;
+
+  font-size: 11px;
 }
 
 .alert p {
   margin: 3px 0 0;
-  font-size: 11px;
-  color: #73808f;
+
+  color: #788493;
+
+  font-size: 9px;
+  line-height: 1.45;
 }
 
 .dot {
-  width: 9px;
-  height: 9px;
-  min-width: 9px;
-  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+
+  min-width: 7px;
+
   margin-top: 4px;
+
+  border-radius: 50%;
 }
 
 .amber {
@@ -250,145 +524,8158 @@ select {
   background: #c85a5a;
 }
 
-/* MAP */
 
-.map {
-  height: 190px;
-  border-radius: 11px;
-  background:
-    linear-gradient(
-      145deg,
-      transparent 48%,
-      #cbd3dc 49%,
-      transparent 50%
-    ),
-    linear-gradient(
-      35deg,
-      transparent 48%,
-      #d8dee6 49%,
-      transparent 50%
-    ),
-    #eef2f5;
-  position: relative;
+/* =====================================================
+   ROUTE MAP
+   ===================================================== */
+
+.route-map-card {
   overflow: hidden;
 }
 
-.route-line {
-  position: absolute;
-  left: 17%;
-  right: 17%;
-  top: 50%;
-  height: 2px;
-  background: #607589;
-  transform: rotate(-12deg);
+.real-route-map {
+  width: 100%;
+  height: 350px;
+
+  border: 1px solid #dce2e9;
+  border-radius: 9px;
+
+  overflow: hidden;
 }
 
-.airport-marker {
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  border: 2px solid white;
+.real-route-map .leaflet-container {
+  width: 100%;
+  height: 100%;
 }
 
-.airport-marker span {
-  position: absolute;
+.real-route-map .leaflet-control-zoom a {
+  color: #334155;
+}
+
+.real-route-map .leaflet-popup-content {
+  margin: 9px 11px;
+
+  color: #334155;
+
   font-size: 10px;
-  font-weight: 700;
-  white-space: nowrap;
+  line-height: 1.5;
 }
 
-.departure-marker {
-  background: #c85a5a;
-  left: 16%;
-  top: 51%;
+.aeromind-map-marker {
+  background: transparent;
+  border: none;
 }
 
-.departure-marker span {
-  left: -5px;
-  top: 16px;
-}
+.aeromind-marker {
+  width: 18px;
+  height: 18px;
 
-.destination-marker {
-  background: #5c9871;
-  right: 16%;
-  top: 39%;
-}
-
-.destination-marker span {
-  right: -5px;
-  bottom: 16px;
-}
-
-/* INFO */
-
-.info-row {
   display: flex;
-  justify-content: space-between;
-  padding: 10px 0;
-  border-bottom: 1px solid #e7ebef;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+}
+
+.aeromind-marker.departure {
+  background: rgba(220, 38, 38, 0.18);
+}
+
+.aeromind-marker.destination {
+  background: rgba(22, 163, 74, 0.18);
+}
+
+.aeromind-marker-dot {
+  width: 9px;
+  height: 9px;
+
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+
+  box-shadow:
+    0 1px 4px rgba(15, 23, 42, 0.3);
+}
+
+.aeromind-marker.departure
+  .aeromind-marker-dot {
+  background: #dc2626;
+}
+
+.aeromind-marker.destination
+  .aeromind-marker-dot {
+  background: #16a34a;
+}
+
+.route-map-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 30px;
+
+  padding: 12px 0 2px;
+}
+
+.route-map-info > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 3px;
+}
+
+.route-map-info span {
+  color: #7a8795;
+
+  font-size: 9px;
+
+  text-transform: uppercase;
+}
+
+.route-map-info strong {
+  color: #334155;
+
   font-size: 12px;
 }
 
-.info-row:last-child {
-  border-bottom: none;
+.route-map-arrow {
+  color: #758293;
+  font-size: 17px;
 }
 
-.info-row strong {
-  font-weight: 650;
-}
 
-/* LOWER */
+/* =====================================================
+   LOWER GRID
+   ===================================================== */
 
 .lower-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
   gap: 16px;
+
   margin-top: 16px;
 }
 
-/* STATUS */
+.lower-grid > * {
+  min-width: 0;
+}
+
+
+/* =====================================================
+   TERRAIN
+   ===================================================== */
+
+.terrain-card {
+  margin-top: 16px;
+}
+
+
+/* =====================================================
+   AI / DECISION / REPORT
+   ===================================================== */
+
+.decision-summary-card,
+.ai-analysis-card,
+.ai-briefing-card,
+.pdf-report-card,
+.briefing-history-card {
+  min-width: 0;
+}
+
+.ai-briefing-section {
+  margin-top: 14px;
+}
+
+.ai-briefing-section h3 {
+  margin: 0 0 7px;
+
+  color: #405064;
+
+  font-size: 10px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.ai-briefing-section p,
+.ai-briefing-section li {
+  color: #697787;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ai-briefing-section ul {
+  margin: 6px 0 0;
+  padding-left: 17px;
+}
+
+.real-ai-analysis {
+  margin-top: 14px;
+
+  padding: 13px;
+
+  border: 1px solid #e0e5eb;
+  border-radius: 8px;
+
+  background: #f8fafc;
+}
+
+.real-ai-analysis p {
+  margin: 0;
+
+  color: #59697a;
+
+  font-size: 11px;
+  line-height: 1.65;
+
+  white-space: pre-wrap;
+}
+
+
+/* =====================================================
+   HISTORY
+   ===================================================== */
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 10px 12px;
+
+  border: 1px solid #e1e6eb;
+  border-radius: 8px;
+
+  background: #ffffff;
+}
+
+.history-item strong {
+  color: #334155;
+  font-size: 10px;
+}
+
+.history-item span {
+  color: #7a8795;
+  font-size: 9px;
+}
+
+
+/* =====================================================
+   PDF
+   ===================================================== */
+
+.pdf-report-card {
+  margin-top: 0;
+}
+
+
+/* =====================================================
+   SYSTEM STATUS
+   ===================================================== */
 
 .system-status {
-  margin-top: 16px;
-  font-size: 12px;
-  color: #6f7c8b;
+  margin-top: 18px;
+  padding-top: 13px;
+
+  border-top: 1px solid #dce2e9;
+
+  color: #788493;
+
+  font-size: 10px;
+
+  text-align: center;
 }
 
-/* RESPONSIVE */
 
-@media (max-width: 850px) {
-  .dashboard-grid,
-  .lower-grid,
-  .flight-controls {
-    grid-template-columns: 1fr;
+/* =====================================================
+   LOGIN
+   ===================================================== */
+
+.login-page {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: #f5f7fa;
+}
+
+.login-card {
+  width: min(400px, 100%);
+
+  padding: 28px;
+
+  background: #ffffff;
+
+  border: 1px solid #dce2e9;
+  border-radius: 12px;
+
+  box-shadow:
+    0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+.login-card h1 {
+  margin: 0;
+
+  color: #17202b;
+
+  font-size: 23px;
+}
+
+.login-card p {
+  color: #718096;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+  .app {
+    padding: 20px;
   }
 
-  .weather-grid {
+  .flight-selector-form {
     grid-template-columns: 1fr 1fr;
   }
 
-  .app {
-    padding: 18px;
+  .generate-button {
+    grid-column: 1 / -1;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-grid > :nth-child(7),
+  .dashboard-grid > :nth-child(8) {
+    grid-column: auto;
+  }
+
+  .lower-grid {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-@media (max-width: 500px) {
+
+@media (max-width: 600px) {
+
+  .app {
+    padding: 14px;
+  }
+
   .header {
     display: block;
   }
 
   .demo-badge {
     display: inline-block;
-    margin-top: 12px;
+    margin-top: 10px;
   }
 
-  .weather-grid {
+  .user-bar {
+    align-items: flex-start;
+  }
+
+  .user-bar > div {
+    flex-wrap: wrap;
+  }
+
+  .flight-selector-form {
     grid-template-columns: 1fr;
   }
 
-  .risk-content {
+  .generate-button {
+    grid-column: auto;
+  }
+
+  .weather-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lower-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .real-route-map {
+    height: 280px;
+  }
+
+  .route-map-info {
+    gap: 15px;
+  }
+}
+/* =====================================================
+   ROUTE MAP
+   ===================================================== */
+
+.route-map-card {
+  overflow: hidden;
+}
+
+.real-route-map {
+  width: 100%;
+  height: 390px;
+  margin-top: 8px;
+  overflow: hidden;
+  border: 1px solid #dbe1e8;
+  border-radius: 12px;
+}
+
+.real-route-map .leaflet-container {
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+}
+
+.real-route-map .leaflet-control-zoom a {
+  color: #334155;
+}
+
+.real-route-map .leaflet-popup-content {
+  margin: 10px 12px;
+  color: #334155;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.real-route-map .leaflet-popup-content strong {
+  font-size: 12px;
+}
+
+.aeromind-map-marker {
+  background: transparent;
+  border: none;
+}
+
+.aeromind-marker {
+  width: 20px;
+  height: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+}
+
+.aeromind-marker.departure {
+  background: rgba(220, 38, 38, 0.18);
+}
+
+.aeromind-marker.destination {
+  background: rgba(22, 163, 74, 0.18);
+}
+
+.aeromind-marker-dot {
+  width: 10px;
+  height: 10px;
+
+  border: 2px solid white;
+  border-radius: 50%;
+
+  box-shadow:
+    0 1px 5px rgba(15, 23, 42, 0.35);
+}
+
+.aeromind-marker.departure
+  .aeromind-marker-dot {
+  background: #dc2626;
+}
+
+.aeromind-marker.destination
+  .aeromind-marker-dot {
+  background: #16a34a;
+}
+
+.route-map-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 70px;
+
+  padding: 16px 10px;
+
+  border-bottom: 1px solid #e7ebef;
+}
+
+.route-map-info > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 4px;
+}
+
+.route-map-info span {
+  color: #64748b;
+
+  font-size: 10px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.5px;
+}
+
+.route-map-info strong {
+  color: #17202b;
+
+  font-size: 16px;
+}
+
+.route-map-info small {
+  color: #64748b;
+
+  font-size: 11px;
+}
+
+.route-map-arrow {
+  color: #64748b;
+
+  font-size: 24px !important;
+}
+
+.terrain-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 12px;
+
+  padding: 14px 0;
+}
+
+.terrain-summary > div {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+
+  padding: 10px 12px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 8px;
+}
+
+.terrain-summary span {
+  color: #64748b;
+
+  font-size: 10px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.4px;
+}
+
+.terrain-summary strong {
+  color: #334155;
+
+  font-size: 12px;
+}
+
+.terrain-disclaimer {
+  margin: 0;
+
+  padding-top: 10px;
+
+  border-top: 1px solid #e7ebef;
+
+  color: #64748b;
+
+  font-size: 10px;
+
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .terrain-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .route-map-info {
+    gap: 30px;
+  }
+}
+/* =====================================================
+   TAF FORECAST
+   ===================================================== */
+
+.taf-card {
+  min-width: 0;
+}
+
+.taf-airport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 10px 12px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.taf-airport span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.taf-airport strong {
+  color: #17202b;
+  font-size: 14px;
+}
+
+.taf-validity {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+
+  margin-top: 10px;
+}
+
+.taf-validity > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  padding: 10px 12px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.taf-validity span {
+  color: #64748b;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.taf-validity strong {
+  color: #334155;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.taf-periods {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  margin-top: 12px;
+}
+
+.taf-period {
+  padding: 11px 12px;
+
+  border: 1px solid #e0e6ec;
+  border-radius: 8px;
+
+  background: #ffffff;
+}
+
+.taf-period-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding-bottom: 8px;
+
+  border-bottom: 1px solid #e7ebef;
+}
+
+.taf-period-header strong {
+  color: #334155;
+
+  font-size: 9px;
+  letter-spacing: 0.4px;
+}
+
+.taf-period-header span {
+  color: #718096;
+
+  font-size: 9px;
+
+  text-align: right;
+}
+
+.taf-data-grid {
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 8px;
+
+  margin-top: 9px;
+}
+
+.taf-data-item {
+  min-width: 0;
+
+  padding: 8px 9px;
+
+  background: #f8fafc;
+
+  border-radius: 6px;
+}
+
+.taf-data-item span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #7a8795;
+
+  font-size: 8px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.3px;
+}
+
+.taf-data-item strong {
+  display: block;
+
+  color: #334155;
+
+  font-size: 10px;
+
+  line-height: 1.4;
+
+  word-break: break-word;
+}
+
+.taf-unavailable {
+  padding: 18px;
+
+  border: 1px dashed #d6dde5;
+  border-radius: 8px;
+
+  background: #f8fafc;
+
+  text-align: center;
+}
+
+.taf-unavailable strong {
+  color: #475569;
+
+  font-size: 11px;
+}
+
+.taf-unavailable p {
+  margin: 5px 0 0;
+
+  color: #7a8795;
+
+  font-size: 9px;
+
+  line-height: 1.5;
+}
+
+.taf-source {
+  margin-top: 12px;
+  padding-top: 10px;
+
+  border-top: 1px solid #e7ebef;
+
+  color: #7a8795;
+
+  font-size: 9px;
+
+  line-height: 1.5;
+}
+
+
+/* =====================================================
+   TAF MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+  .taf-validity {
+    grid-template-columns: 1fr;
+  }
+
+  .taf-period-header {
+    align-items: flex-start;
     flex-direction: column;
+  }
+
+  .taf-period-header span {
+    text-align: left;
+  }
+
+  .taf-data-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* =====================================================
+   OPERATIONAL RISK CARD
+   ===================================================== */
+
+.risk-card {
+  min-width: 0;
+}
+
+.risk-main {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 14px 0 16px;
+}
+
+
+/* =====================================================
+   RISK SCORE
+   ===================================================== */
+
+.risk-score-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.risk-score-circle {
+  width: 104px;
+  height: 104px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border: 6px solid #e2e8f0;
+  border-radius: 50%;
+
+  background: #ffffff;
+}
+
+.risk-score-circle strong {
+  color: #17202b;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.risk-score-circle span {
+  margin-top: 4px;
+
+  color: #64748b;
+  font-size: 9px;
+}
+
+.risk-score-label {
+  color: #64748b;
+  font-size: 8px;
+  font-weight: 600;
+
+  letter-spacing: 0.7px;
+}
+
+
+/* =====================================================
+   RISK SUMMARY
+   ===================================================== */
+
+.risk-summary {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.risk-summary p {
+  margin: 0;
+
+  color: #64748b;
+  font-size: 9px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.risk-summary > strong {
+  color: #334155;
+
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.risk-summary > span {
+  color: #64748b;
+
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+
+/* =====================================================
+   RISK LEVEL INDICATORS
+   ===================================================== */
+
+.risk-low .risk-score-circle {
+  border-color: #86efac;
+}
+
+.risk-low .risk-summary > strong {
+  color: #15803d;
+}
+
+.risk-caution .risk-score-circle {
+  border-color: #facc15;
+}
+
+.risk-caution .risk-summary > strong {
+  color: #a16207;
+}
+
+.risk-high .risk-score-circle {
+  border-color: #fb923c;
+}
+
+.risk-high .risk-summary > strong {
+  color: #c2410c;
+}
+
+.risk-critical .risk-score-circle {
+  border-color: #f87171;
+}
+
+.risk-critical .risk-summary > strong {
+  color: #b91c1c;
+}
+
+
+/* =====================================================
+   RISK SCALE
+   ===================================================== */
+
+.risk-scale {
+  margin-bottom: 16px;
+}
+
+.risk-scale-track {
+  width: 100%;
+  height: 7px;
+
+  overflow: hidden;
+
+  background: #e2e8f0;
+  border-radius: 20px;
+}
+
+.risk-scale-progress {
+  height: 100%;
+
+  min-width: 4px;
+
+  border-radius: 20px;
+
+  background: #64748b;
+
+  transition:
+    width 0.4s ease;
+}
+
+.risk-low .risk-scale-progress {
+  background: #16a34a;
+}
+
+.risk-caution .risk-scale-progress {
+  background: #ca8a04;
+}
+
+.risk-high .risk-scale-progress {
+  background: #ea580c;
+}
+
+.risk-critical .risk-scale-progress {
+  background: #dc2626;
+}
+
+.risk-scale-labels {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 5px;
+}
+
+.risk-scale-labels span {
+  color: #94a3b8;
+
+  font-size: 7px;
+  font-weight: 600;
+
+  letter-spacing: 0.4px;
+}
+
+
+/* =====================================================
+   RISK FACTORS
+   ===================================================== */
+
+.risk-factors {
+  padding-top: 12px;
+
+  border-top: 1px solid #e7ebef;
+}
+
+.risk-factors-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 9px;
+}
+
+.risk-factors-header h3 {
+  margin: 0;
+
+  color: #334155;
+
+  font-size: 11px;
+}
+
+.risk-factors-header span {
+  color: #94a3b8;
+
+  font-size: 8px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.risk-factor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.risk-factor {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 8px 9px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+}
+
+.risk-factor-points {
+  min-width: 34px;
+
+  padding: 4px 5px;
+
+  border-radius: 5px;
+
+  background: #fff7ed;
+
+  color: #c2410c;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  text-align: center;
+}
+
+.risk-factor-content {
+  min-width: 0;
+}
+
+.risk-factor-content span {
+  color: #475569;
+
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+
+/* =====================================================
+   NO RISK FACTORS
+   ===================================================== */
+
+.risk-no-factors {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  padding: 11px;
+
+  background: #f8fafc;
+
+  border: 1px dashed #d6dde5;
+  border-radius: 7px;
+}
+
+.risk-no-factors strong {
+  color: #475569;
+
+  font-size: 9px;
+}
+
+.risk-no-factors span {
+  color: #7a8795;
+
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+
+/* =====================================================
+   ENGINE INFO
+   ===================================================== */
+
+.risk-engine-info {
+  display: grid;
+
+  grid-template-columns: 1fr auto;
+
+  gap: 10px;
+
+  margin-top: 12px;
+  padding-top: 10px;
+
+  border-top: 1px solid #e7ebef;
+}
+
+.risk-engine-info > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.risk-engine-info span {
+  color: #94a3b8;
+
+  font-size: 7px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.risk-engine-info strong {
+  color: #64748b;
+
+  font-size: 8px;
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   RISK MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+  .risk-main {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .risk-score-circle {
+    width: 86px;
+    height: 86px;
+  }
+
+  .risk-score-circle strong {
+    font-size: 25px;
+  }
+
+  .risk-summary > strong {
+    font-size: 12px;
+  }
+
+  .risk-engine-info {
+    grid-template-columns: 1fr;
+  }
+}
+/* =====================================================
+   NOTAM INTELLIGENCE
+   ===================================================== */
+
+.notam-card {
+  min-width: 0;
+}
+
+
+/* =====================================================
+   SUMMARY
+   ===================================================== */
+
+.notam-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 12px;
+  padding: 10px 12px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.notam-count {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.notam-count strong {
+  color: #17202b;
+  font-size: 18px;
+}
+
+.notam-count span {
+  color: #64748b;
+  font-size: 9px;
+}
+
+.notam-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #64748b;
+
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.notam-status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #ca8a04;
+}
+
+
+/* =====================================================
+   NOTAM LIST
+   ===================================================== */
+
+.notam-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.notam-item {
+  display: flex;
+
+  gap: 9px;
+
+  padding: 10px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.notam-indicator {
+  width: 5px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: center;
+
+  padding-top: 3px;
+}
+
+.notam-indicator span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #94a3b8;
+}
+
+
+/* =====================================================
+   NOTAM SEVERITY
+   ===================================================== */
+
+.notam-warning {
+  border-left: 3px solid #f59e0b;
+}
+
+.notam-warning .notam-indicator span {
+  background: #f59e0b;
+}
+
+.notam-warning .notam-severity {
+  color: #a16207;
+  background: #fef9c3;
+}
+
+.notam-critical {
+  border-left: 3px solid #dc2626;
+}
+
+.notam-critical .notam-indicator span {
+  background: #dc2626;
+}
+
+.notam-critical .notam-severity {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.notam-normal {
+  border-left: 3px solid #16a34a;
+}
+
+.notam-normal .notam-indicator span {
+  background: #16a34a;
+}
+
+.notam-normal .notam-severity {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+
+/* =====================================================
+   CONTENT
+   ===================================================== */
+
+.notam-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.notam-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+}
+
+.notam-title {
+  color: #334155;
+
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.notam-severity {
+  flex-shrink: 0;
+
+  padding: 3px 6px;
+
+  border-radius: 4px;
+
+  font-size: 7px;
+  font-weight: 700;
+
+  letter-spacing: 0.4px;
+}
+
+.notam-location {
+  margin-top: 4px;
+
+  color: #64748b;
+
+  font-size: 8px;
+}
+
+.notam-location strong {
+  color: #475569;
+}
+
+.notam-content p {
+  margin: 5px 0 0;
+
+  color: #64748b;
+
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.notam-id {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #94a3b8;
+
+  font-size: 7px;
+}
+
+
+/* =====================================================
+   EMPTY STATE
+   ===================================================== */
+
+.notam-empty {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  padding: 14px;
+
+  background: #f8fafc;
+
+  border: 1px dashed #d6dde5;
+  border-radius: 8px;
+}
+
+.notam-empty-icon {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #dcfce7;
+
+  color: #15803d;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.notam-empty strong {
+  color: #475569;
+
+  font-size: 10px;
+}
+
+.notam-empty p {
+  margin: 3px 0 0;
+
+  color: #7a8795;
+
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+
+/* =====================================================
+   SOURCE
+   ===================================================== */
+
+.notam-source {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+
+  margin-top: 12px;
+  padding-top: 10px;
+
+  border-top: 1px solid #e7ebef;
+}
+
+.notam-source > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.notam-source span {
+  color: #94a3b8;
+
+  font-size: 7px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.notam-source strong {
+  color: #64748b;
+
+  font-size: 8px;
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+  .notam-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .notam-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .notam-source {
+    grid-template-columns: 1fr;
+  }
+}
+/* =====================================================
+   FINAL RISK + NOTAM POLISH
+   ===================================================== */
+
+/* Keep AeroMind disclaimer text compact */
+.risk-card .briefing-disclaimer,
+.notam-card .briefing-disclaimer {
+  margin-top: 12px;
+  padding-top: 10px;
+
+  border-top: 1px solid #e7ebef;
+
+  color: #7a8795;
+
+  font-size: 8px !important;
+  line-height: 1.5 !important;
+  font-weight: 400;
+
+  background: transparent;
+}
+
+
+/* Keep disclaimer inside card boundaries */
+.risk-card .briefing-disclaimer {
+  padding-bottom: 0;
+}
+
+.notam-card .briefing-disclaimer {
+  padding-bottom: 0;
+}
+
+
+/* NOTAM summary wording */
+.notam-count span {
+  color: #64748b;
+  font-size: 9px;
+}
+
+
+/* Slightly improve NOTAM source area */
+.notam-source {
+  margin-bottom: 0;
+}
+
+
+/* Prevent long NOTAM text from stretching layout */
+.notam-content p {
+  max-width: 100%;
+}
+
+
+/* Keep risk factor text compact */
+.risk-factor-content span {
+  line-height: 1.35;
+}
+/* =====================================================
+   ROUTE METRICS
+   ===================================================== */
+
+.route-metrics {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 10px;
+
+  padding: 12px 0;
+
+  border-bottom: 1px solid #e7ebef;
+}
+
+.route-metrics > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  padding: 10px 12px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 8px;
+}
+
+.route-metrics span {
+  color: #64748b;
+
+  font-size: 8px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.4px;
+}
+
+.route-metrics strong {
+  color: #334155;
+
+  font-size: 13px;
+}
+
+
+/* =====================================================
+   ROUTE METRICS MOBILE
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+  .route-metrics {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* =====================================================
+   AEROMIND AI — CLEAN DASHBOARD
+   Simple • Structured • Professional
+   ===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  background: #f5f7fa;
+  color: #17202b;
+}
+
+button,
+select,
+input {
+  font-family: inherit;
+}
+
+
+/* =====================================================
+   MAIN APP
+   ===================================================== */
+
+.app {
+  width: 100%;
+  max-width: 1380px;
+
+  margin: 0 auto;
+
+  padding: 28px 30px 45px;
+}
+
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 70px;
+
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid #dfe4ea;
+}
+
+.header h1 {
+  margin: 0;
+
+  color: #17202b;
+
+  font-size: 30px;
+  font-weight: 700;
+
+  letter-spacing: -0.8px;
+}
+
+.header p {
+  margin: 5px 0 0;
+
+  color: #718096;
+
+  font-size: 12px;
+}
+
+.demo-badge {
+  padding: 6px 11px;
+
+  border: 1px solid #d6dde5;
+  border-radius: 20px;
+
+  background: #ffffff;
+
+  color: #687687;
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   USER BAR
+   ===================================================== */
+
+.user-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 18px;
+  padding: 10px 14px;
+
+  border: 1px solid #dfe4ea;
+  border-radius: 9px;
+
+  background: #ffffff;
+}
+
+.user-bar > div {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+.user-bar span {
+  color: #7a8795;
+  font-size: 10px;
+}
+
+.user-bar strong {
+  color: #334155;
+  font-size: 11px;
+}
+
+.user-bar small {
+  color: #7a8795;
+  font-size: 10px;
+}
+
+.logout-button {
+  padding: 7px 13px;
+
+  border: 1px solid #cfd7e0;
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  color: #445365;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background: #f4f6f8;
+}
+
+
+/* =====================================================
+   FLIGHT SELECTOR
+   ===================================================== */
+
+.flight-selector {
+  margin-bottom: 18px;
+}
+
+.flight-selector .card-header {
+  align-items: flex-start;
+}
+
+.selector-subtitle {
+  margin: 4px 0 0;
+
+  color: #718096;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.flight-selector-form {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    230px;
+
+  align-items: end;
+
+  gap: 14px;
+
+  margin-top: 18px;
+}
+
+.selector-group {
+  display: flex;
+  flex-direction: column;
+
+  gap: 7px;
+}
+
+.selector-group label {
+  color: #59697a;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.selector-group select {
+  width: 100%;
+  height: 44px;
+
+  padding: 0 12px;
+
+  border: 1px solid #d2dae3;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  color: #263442;
+
+  font-size: 12px;
+
+  outline: none;
+}
+
+.selector-group select:focus {
+  border-color: #7b8a9a;
+
+  box-shadow:
+    0 0 0 3px rgba(100, 116, 139, 0.08);
+}
+
+.generate-button {
+  width: 100%;
+  height: 44px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: #172331;
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 650;
+
+  cursor: pointer;
+}
+
+.generate-button:hover {
+  background: #263646;
+}
+
+.generate-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.selector-footer {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  margin-top: 15px;
+  padding-top: 12px;
+
+  border-top: 1px solid #e4e8ed;
+
+  color: #7a8795;
+
+  font-size: 10px;
+}
+
+.selector-footer strong {
+  color: #405064;
+  font-size: 11px;
+}
+
+.selector-footer span:last-child {
+  margin-left: auto;
+}
+
+
+/* =====================================================
+   COMMON CARD
+   ===================================================== */
+
+.card {
+  min-width: 0;
+
+  padding: 17px;
+
+  background: #ffffff;
+
+  border: 1px solid #dce2e9;
+  border-radius: 11px;
+
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.025);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 14px;
+}
+
+.card-header h2 {
+  margin: 0;
+
+  color: #263442;
+
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.card-header span {
+  color: #778493;
+
+  font-size: 9px;
+  font-weight: 600;
+
+  letter-spacing: 0.4px;
+}
+
+.description {
+  margin: 0;
+
+  color: #697787;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+
+/* =====================================================
+   MAIN DASHBOARD GRID
+   ===================================================== */
+
+.dashboard-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 16px;
+
+  align-items: start;
+}
+
+
+/*
+   Make Route Map and Route Intelligence
+   use full dashboard width.
+*/
+
+.dashboard-grid > :nth-child(7),
+.dashboard-grid > :nth-child(8) {
+  grid-column: 1 / -1;
+}
+
+
+/* =====================================================
+   WEATHER
+   ===================================================== */
+
+.weather-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 9px;
+}
+
+.metric {
+  min-width: 0;
+
+  padding: 12px 10px;
+
+  border: 1px solid #e1e6ec;
+  border-radius: 8px;
+
+  background: #ffffff;
+
+  text-align: center;
+}
+
+.metric p {
+  margin: 0;
+
+  color: #788493;
+
+  font-size: 9px;
+}
+
+.metric strong {
+  display: block;
+
+  margin-top: 7px;
+
+  color: #273442;
+
+  font-size: 19px;
+  line-height: 1.1;
+}
+
+.metric small {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #7c8896;
+
+  font-size: 9px;
+}
+
+
+/* =====================================================
+   RISK
+   ===================================================== */
+
+.risk-content {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+}
+
+.risk-circle {
+  width: 105px;
+  height: 105px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border: 8px solid #d3a458;
+  border-radius: 50%;
+}
+
+.risk-circle strong {
+  color: #263442;
+
+  font-size: 27px;
+  line-height: 1;
+}
+
+.risk-circle span {
+  margin-top: 4px;
+
+  color: #788493;
+
+  font-size: 9px;
+}
+
+
+/* =====================================================
+   NOTAMS
+   ===================================================== */
+
+.alert {
+  display: flex;
+
+  gap: 9px;
+
+  padding: 10px 0;
+
+  border-bottom: 1px solid #e6eaee;
+}
+
+.alert:last-child {
+  border-bottom: none;
+}
+
+.alert strong {
+  color: #334155;
+
+  font-size: 11px;
+}
+
+.alert p {
+  margin: 3px 0 0;
+
+  color: #788493;
+
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+
+  min-width: 7px;
+
+  margin-top: 4px;
+
+  border-radius: 50%;
+}
+
+.amber {
+  background: #c6943f;
+}
+
+.green {
+  background: #5c9871;
+}
+
+.red {
+  background: #c85a5a;
+}
+
+
+/* =====================================================
+   ROUTE MAP
+   ===================================================== */
+
+.route-map-card {
+  overflow: hidden;
+}
+
+.real-route-map {
+  width: 100%;
+  height: 350px;
+
+  border: 1px solid #dce2e9;
+  border-radius: 9px;
+
+  overflow: hidden;
+}
+
+.real-route-map .leaflet-container {
+  width: 100%;
+  height: 100%;
+}
+
+.real-route-map .leaflet-control-zoom a {
+  color: #334155;
+}
+
+.real-route-map .leaflet-popup-content {
+  margin: 9px 11px;
+
+  color: #334155;
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.aeromind-map-marker {
+  background: transparent;
+  border: none;
+}
+
+.aeromind-marker {
+  width: 18px;
+  height: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+}
+
+.aeromind-marker.departure {
+  background: rgba(220, 38, 38, 0.18);
+}
+
+.aeromind-marker.destination {
+  background: rgba(22, 163, 74, 0.18);
+}
+
+.aeromind-marker-dot {
+  width: 9px;
+  height: 9px;
+
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+
+  box-shadow:
+    0 1px 4px rgba(15, 23, 42, 0.3);
+}
+
+.aeromind-marker.departure
+  .aeromind-marker-dot {
+  background: #dc2626;
+}
+
+.aeromind-marker.destination
+  .aeromind-marker-dot {
+  background: #16a34a;
+}
+
+.route-map-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 30px;
+
+  padding: 12px 0 2px;
+}
+
+.route-map-info > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 3px;
+}
+
+.route-map-info span {
+  color: #7a8795;
+
+  font-size: 9px;
+
+  text-transform: uppercase;
+}
+
+.route-map-info strong {
+  color: #334155;
+
+  font-size: 12px;
+}
+
+.route-map-arrow {
+  color: #758293;
+  font-size: 17px;
+}
+
+
+/* =====================================================
+   LOWER GRID
+   ===================================================== */
+
+.lower-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+
+  margin-top: 16px;
+}
+
+.lower-grid > * {
+  min-width: 0;
+}
+
+
+/* =====================================================
+   TERRAIN
+   ===================================================== */
+
+.terrain-card {
+  margin-top: 16px;
+}
+
+
+/* =====================================================
+   AI / DECISION / REPORT
+   ===================================================== */
+
+.decision-summary-card,
+.ai-analysis-card,
+.ai-briefing-card,
+.pdf-report-card,
+.briefing-history-card {
+  min-width: 0;
+}
+
+.ai-briefing-section {
+  margin-top: 14px;
+}
+
+.ai-briefing-section h3 {
+  margin: 0 0 7px;
+
+  color: #405064;
+
+  font-size: 10px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.ai-briefing-section p,
+.ai-briefing-section li {
+  color: #697787;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ai-briefing-section ul {
+  margin: 6px 0 0;
+  padding-left: 17px;
+}
+
+.real-ai-analysis {
+  margin-top: 14px;
+
+  padding: 13px;
+
+  border: 1px solid #e0e5eb;
+  border-radius: 8px;
+
+  background: #f8fafc;
+}
+
+.real-ai-analysis p {
+  margin: 0;
+
+  color: #59697a;
+
+  font-size: 11px;
+  line-height: 1.65;
+
+  white-space: pre-wrap;
+}
+
+
+/* =====================================================
+   HISTORY
+   ===================================================== */
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 10px 12px;
+
+  border: 1px solid #e1e6eb;
+  border-radius: 8px;
+
+  background: #ffffff;
+}
+
+.history-item strong {
+  color: #334155;
+  font-size: 10px;
+}
+
+.history-item span {
+  color: #7a8795;
+  font-size: 9px;
+}
+
+
+/* =====================================================
+   PDF
+   ===================================================== */
+
+.pdf-report-card {
+  margin-top: 0;
+}
+
+
+/* =====================================================
+   SYSTEM STATUS
+   ===================================================== */
+
+.system-status {
+  margin-top: 18px;
+  padding-top: 13px;
+
+  border-top: 1px solid #dce2e9;
+
+  color: #788493;
+
+  font-size: 10px;
+
+  text-align: center;
+}
+
+
+/* =====================================================
+   LOGIN
+   ===================================================== */
+
+.login-page {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: #f5f7fa;
+}
+
+.login-card {
+  width: min(400px, 100%);
+
+  padding: 28px;
+
+  background: #ffffff;
+
+  border: 1px solid #dce2e9;
+  border-radius: 12px;
+
+  box-shadow:
+    0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+.login-card h1 {
+  margin: 0;
+
+  color: #17202b;
+
+  font-size: 23px;
+}
+
+.login-card p {
+  color: #718096;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 900px) {
+
+  .app {
+    padding: 20px;
+  }
+
+  .flight-selector-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .generate-button {
+    grid-column: 1 / -1;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-grid > :nth-child(7),
+  .dashboard-grid > :nth-child(8) {
+    grid-column: auto;
+  }
+
+  .lower-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .app {
+    padding: 14px;
+  }
+
+  .header {
+    display: block;
+  }
+
+  .demo-badge {
+    display: inline-block;
+    margin-top: 10px;
+  }
+
+  .user-bar {
     align-items: flex-start;
   }
+
+  .user-bar > div {
+    flex-wrap: wrap;
+  }
+
+  .flight-selector-form {
+    grid-template-columns: 1fr;
+  }
+
+  .generate-button {
+    grid-column: auto;
+  }
+
+  .weather-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lower-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .real-route-map {
+    height: 280px;
+  }
+
+  .route-map-info {
+    gap: 15px;
+  }
+}
+/* =====================================================
+   ROUTE MAP
+   ===================================================== */
+
+.route-map-card {
+  overflow: hidden;
+}
+
+.real-route-map {
+  width: 100%;
+  height: 390px;
+  margin-top: 8px;
+  overflow: hidden;
+  border: 1px solid #dbe1e8;
+  border-radius: 12px;
+}
+
+.real-route-map .leaflet-container {
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+}
+
+.real-route-map .leaflet-control-zoom a {
+  color: #334155;
+}
+
+.real-route-map .leaflet-popup-content {
+  margin: 10px 12px;
+  color: #334155;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.real-route-map .leaflet-popup-content strong {
+  font-size: 12px;
+}
+
+.aeromind-map-marker {
+  background: transparent;
+  border: none;
+}
+
+.aeromind-marker {
+  width: 20px;
+  height: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+}
+
+.aeromind-marker.departure {
+  background: rgba(220, 38, 38, 0.18);
+}
+
+.aeromind-marker.destination {
+  background: rgba(22, 163, 74, 0.18);
+}
+
+.aeromind-marker-dot {
+  width: 10px;
+  height: 10px;
+
+  border: 2px solid white;
+  border-radius: 50%;
+
+  box-shadow:
+    0 1px 5px rgba(15, 23, 42, 0.35);
+}
+
+.aeromind-marker.departure
+  .aeromind-marker-dot {
+  background: #dc2626;
+}
+
+.aeromind-marker.destination
+  .aeromind-marker-dot {
+  background: #16a34a;
+}
+
+.route-map-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 70px;
+
+  padding: 16px 10px;
+
+  border-bottom: 1px solid #e7ebef;
+}
+
+.route-map-info > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 4px;
+}
+
+.route-map-info span {
+  color: #64748b;
+
+  font-size: 10px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.5px;
+}
+
+.route-map-info strong {
+  color: #17202b;
+
+  font-size: 16px;
+}
+
+.route-map-info small {
+  color: #64748b;
+
+  font-size: 11px;
+}
+
+.route-map-arrow {
+  color: #64748b;
+
+  font-size: 24px !important;
+}
+
+.terrain-summary {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 12px;
+
+  padding: 14px 0;
+}
+
+.terrain-summary > div {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+
+  padding: 10px 12px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 8px;
+}
+
+.terrain-summary span {
+  color: #64748b;
+
+  font-size: 10px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.4px;
+}
+
+.terrain-summary strong {
+  color: #334155;
+
+  font-size: 12px;
+}
+
+.terrain-disclaimer {
+  margin: 0;
+
+  padding-top: 10px;
+
+  border-top: 1px solid #e7ebef;
+
+  color: #64748b;
+
+  font-size: 10px;
+
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .terrain-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .route-map-info {
+    gap: 30px;
+  }
+}
+/* =====================================================
+   TAF FORECAST
+   ===================================================== */
+
+.taf-card {
+  min-width: 0;
+}
+
+.taf-airport {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 10px 12px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.taf-airport span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+.taf-airport strong {
+  color: #17202b;
+  font-size: 14px;
+}
+
+.taf-validity {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+
+  margin-top: 10px;
+}
+
+.taf-validity > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  padding: 10px 12px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.taf-validity span {
+  color: #64748b;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.taf-validity strong {
+  color: #334155;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.taf-periods {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  margin-top: 12px;
+}
+
+.taf-period {
+  padding: 11px 12px;
+
+  border: 1px solid #e0e6ec;
+  border-radius: 8px;
+
+  background: #ffffff;
+}
+
+.taf-period-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding-bottom: 8px;
+
+  border-bottom: 1px solid #e7ebef;
+}
+
+.taf-period-header strong {
+  color: #334155;
+
+  font-size: 9px;
+  letter-spacing: 0.4px;
+}
+
+.taf-period-header span {
+  color: #718096;
+
+  font-size: 9px;
+
+  text-align: right;
+}
+
+.taf-data-grid {
+  display: grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 8px;
+
+  margin-top: 9px;
+}
+
+.taf-data-item {
+  min-width: 0;
+
+  padding: 8px 9px;
+
+  background: #f8fafc;
+
+  border-radius: 6px;
+}
+
+.taf-data-item span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #7a8795;
+
+  font-size: 8px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.3px;
+}
+
+.taf-data-item strong {
+  display: block;
+
+  color: #334155;
+
+  font-size: 10px;
+
+  line-height: 1.4;
+
+  word-break: break-word;
+}
+
+.taf-unavailable {
+  padding: 18px;
+
+  border: 1px dashed #d6dde5;
+  border-radius: 8px;
+
+  background: #f8fafc;
+
+  text-align: center;
+}
+
+.taf-unavailable strong {
+  color: #475569;
+
+  font-size: 11px;
+}
+
+.taf-unavailable p {
+  margin: 5px 0 0;
+
+  color: #7a8795;
+
+  font-size: 9px;
+
+  line-height: 1.5;
+}
+
+.taf-source {
+  margin-top: 12px;
+  padding-top: 10px;
+
+  border-top: 1px solid #e7ebef;
+
+  color: #7a8795;
+
+  font-size: 9px;
+
+  line-height: 1.5;
+}
+
+
+/* =====================================================
+   TAF MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+  .taf-validity {
+    grid-template-columns: 1fr;
+  }
+
+  .taf-period-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .taf-period-header span {
+    text-align: left;
+  }
+
+  .taf-data-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* =====================================================
+   OPERATIONAL RISK CARD
+   ===================================================== */
+
+.risk-card {
+  min-width: 0;
+}
+
+.risk-main {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 14px 0 16px;
+}
+
+
+/* =====================================================
+   RISK SCORE
+   ===================================================== */
+
+.risk-score-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.risk-score-circle {
+  width: 104px;
+  height: 104px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  border: 6px solid #e2e8f0;
+  border-radius: 50%;
+
+  background: #ffffff;
+}
+
+.risk-score-circle strong {
+  color: #17202b;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.risk-score-circle span {
+  margin-top: 4px;
+
+  color: #64748b;
+  font-size: 9px;
+}
+
+.risk-score-label {
+  color: #64748b;
+  font-size: 8px;
+  font-weight: 600;
+
+  letter-spacing: 0.7px;
+}
+
+
+/* =====================================================
+   RISK SUMMARY
+   ===================================================== */
+
+.risk-summary {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.risk-summary p {
+  margin: 0;
+
+  color: #64748b;
+  font-size: 9px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.risk-summary > strong {
+  color: #334155;
+
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.risk-summary > span {
+  color: #64748b;
+
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+
+/* =====================================================
+   RISK LEVEL INDICATORS
+   ===================================================== */
+
+.risk-low .risk-score-circle {
+  border-color: #86efac;
+}
+
+.risk-low .risk-summary > strong {
+  color: #15803d;
+}
+
+.risk-caution .risk-score-circle {
+  border-color: #facc15;
+}
+
+.risk-caution .risk-summary > strong {
+  color: #a16207;
+}
+
+.risk-high .risk-score-circle {
+  border-color: #fb923c;
+}
+
+.risk-high .risk-summary > strong {
+  color: #c2410c;
+}
+
+.risk-critical .risk-score-circle {
+  border-color: #f87171;
+}
+
+.risk-critical .risk-summary > strong {
+  color: #b91c1c;
+}
+
+
+/* =====================================================
+   RISK SCALE
+   ===================================================== */
+
+.risk-scale {
+  margin-bottom: 16px;
+}
+
+.risk-scale-track {
+  width: 100%;
+  height: 7px;
+
+  overflow: hidden;
+
+  background: #e2e8f0;
+  border-radius: 20px;
+}
+
+.risk-scale-progress {
+  height: 100%;
+
+  min-width: 4px;
+
+  border-radius: 20px;
+
+  background: #64748b;
+
+  transition:
+    width 0.4s ease;
+}
+
+.risk-low .risk-scale-progress {
+  background: #16a34a;
+}
+
+.risk-caution .risk-scale-progress {
+  background: #ca8a04;
+}
+
+.risk-high .risk-scale-progress {
+  background: #ea580c;
+}
+
+.risk-critical .risk-scale-progress {
+  background: #dc2626;
+}
+
+.risk-scale-labels {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 5px;
+}
+
+.risk-scale-labels span {
+  color: #94a3b8;
+
+  font-size: 7px;
+  font-weight: 600;
+
+  letter-spacing: 0.4px;
+}
+
+
+/* =====================================================
+   RISK FACTORS
+   ===================================================== */
+
+.risk-factors {
+  padding-top: 12px;
+
+  border-top: 1px solid #e7ebef;
+}
+
+.risk-factors-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 9px;
+}
+
+.risk-factors-header h3 {
+  margin: 0;
+
+  color: #334155;
+
+  font-size: 11px;
+}
+
+.risk-factors-header span {
+  color: #94a3b8;
+
+  font-size: 8px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.risk-factor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.risk-factor {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 8px 9px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+}
+
+.risk-factor-points {
+  min-width: 34px;
+
+  padding: 4px 5px;
+
+  border-radius: 5px;
+
+  background: #fff7ed;
+
+  color: #c2410c;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  text-align: center;
+}
+
+.risk-factor-content {
+  min-width: 0;
+}
+
+.risk-factor-content span {
+  color: #475569;
+
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+
+/* =====================================================
+   NO RISK FACTORS
+   ===================================================== */
+
+.risk-no-factors {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  padding: 11px;
+
+  background: #f8fafc;
+
+  border: 1px dashed #d6dde5;
+  border-radius: 7px;
+}
+
+.risk-no-factors strong {
+  color: #475569;
+
+  font-size: 9px;
+}
+
+.risk-no-factors span {
+  color: #7a8795;
+
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+
+/* =====================================================
+   ENGINE INFO
+   ===================================================== */
+
+.risk-engine-info {
+  display: grid;
+
+  grid-template-columns: 1fr auto;
+
+  gap: 10px;
+
+  margin-top: 12px;
+  padding-top: 10px;
+
+  border-top: 1px solid #e7ebef;
+}
+
+.risk-engine-info > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.risk-engine-info span {
+  color: #94a3b8;
+
+  font-size: 7px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.risk-engine-info strong {
+  color: #64748b;
+
+  font-size: 8px;
+  font-weight: 600;
+}
+
+
+/* =====================================================
+   RISK MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+  .risk-main {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .risk-score-circle {
+    width: 86px;
+    height: 86px;
+  }
+
+  .risk-score-circle strong {
+    font-size: 25px;
+  }
+
+  .risk-summary > strong {
+    font-size: 12px;
+  }
+
+  .risk-engine-info {
+    grid-template-columns: 1fr;
+  }
+}
+/* =====================================================
+   NOTAM INTELLIGENCE
+   ===================================================== */
+
+.notam-card {
+  min-width: 0;
+}
+
+
+/* =====================================================
+   SUMMARY
+   ===================================================== */
+
+.notam-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 12px;
+  padding: 10px 12px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.notam-count {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.notam-count strong {
+  color: #17202b;
+  font-size: 18px;
+}
+
+.notam-count span {
+  color: #64748b;
+  font-size: 9px;
+}
+
+.notam-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #64748b;
+
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.notam-status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #ca8a04;
+}
+
+
+/* =====================================================
+   NOTAM LIST
+   ===================================================== */
+
+.notam-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.notam-item {
+  display: flex;
+
+  gap: 9px;
+
+  padding: 10px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.notam-indicator {
+  width: 5px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  justify-content: center;
+
+  padding-top: 3px;
+}
+
+.notam-indicator span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #94a3b8;
+}
+
+
+/* =====================================================
+   NOTAM SEVERITY
+   ===================================================== */
+
+.notam-warning {
+  border-left: 3px solid #f59e0b;
+}
+
+.notam-warning .notam-indicator span {
+  background: #f59e0b;
+}
+
+.notam-warning .notam-severity {
+  color: #a16207;
+  background: #fef9c3;
+}
+
+.notam-critical {
+  border-left: 3px solid #dc2626;
+}
+
+.notam-critical .notam-indicator span {
+  background: #dc2626;
+}
+
+.notam-critical .notam-severity {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.notam-normal {
+  border-left: 3px solid #16a34a;
+}
+
+.notam-normal .notam-indicator span {
+  background: #16a34a;
+}
+
+.notam-normal .notam-severity {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+
+/* =====================================================
+   CONTENT
+   ===================================================== */
+
+.notam-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.notam-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+}
+
+.notam-title {
+  color: #334155;
+
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.notam-severity {
+  flex-shrink: 0;
+
+  padding: 3px 6px;
+
+  border-radius: 4px;
+
+  font-size: 7px;
+  font-weight: 700;
+
+  letter-spacing: 0.4px;
+}
+
+.notam-location {
+  margin-top: 4px;
+
+  color: #64748b;
+
+  font-size: 8px;
+}
+
+.notam-location strong {
+  color: #475569;
+}
+
+.notam-content p {
+  margin: 5px 0 0;
+
+  color: #64748b;
+
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.notam-id {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #94a3b8;
+
+  font-size: 7px;
+}
+
+
+/* =====================================================
+   EMPTY STATE
+   ===================================================== */
+
+.notam-empty {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  padding: 14px;
+
+  background: #f8fafc;
+
+  border: 1px dashed #d6dde5;
+  border-radius: 8px;
+}
+
+.notam-empty-icon {
+  width: 28px;
+  height: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #dcfce7;
+
+  color: #15803d;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.notam-empty strong {
+  color: #475569;
+
+  font-size: 10px;
+}
+
+.notam-empty p {
+  margin: 3px 0 0;
+
+  color: #7a8795;
+
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+
+/* =====================================================
+   SOURCE
+   ===================================================== */
+
+.notam-source {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+
+  margin-top: 12px;
+  padding-top: 10px;
+
+  border-top: 1px solid #e7ebef;
+}
+
+.notam-source > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.notam-source span {
+  color: #94a3b8;
+
+  font-size: 7px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.notam-source strong {
+  color: #64748b;
+
+  font-size: 8px;
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+  .notam-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .notam-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .notam-source {
+    grid-template-columns: 1fr;
+  }
+}
+/* =====================================================
+   FINAL RISK + NOTAM POLISH
+   ===================================================== */
+
+/* Keep AeroMind disclaimer text compact */
+.risk-card .briefing-disclaimer,
+.notam-card .briefing-disclaimer {
+  margin-top: 12px;
+  padding-top: 10px;
+
+  border-top: 1px solid #e7ebef;
+
+  color: #7a8795;
+
+  font-size: 8px !important;
+  line-height: 1.5 !important;
+  font-weight: 400;
+
+  background: transparent;
+}
+
+
+/* Keep disclaimer inside card boundaries */
+.risk-card .briefing-disclaimer {
+  padding-bottom: 0;
+}
+
+.notam-card .briefing-disclaimer {
+  padding-bottom: 0;
+}
+
+
+/* NOTAM summary wording */
+.notam-count span {
+  color: #64748b;
+  font-size: 9px;
+}
+
+
+/* Slightly improve NOTAM source area */
+.notam-source {
+  margin-bottom: 0;
+}
+
+
+/* Prevent long NOTAM text from stretching layout */
+.notam-content p {
+  max-width: 100%;
+}
+
+
+/* Keep risk factor text compact */
+.risk-factor-content span {
+  line-height: 1.35;
+}
+/* =====================================================
+   ROUTE METRICS
+   ===================================================== */
+
+.route-metrics {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 10px;
+
+  padding: 12px 0;
+
+  border-bottom: 1px solid #e7ebef;
+}
+
+.route-metrics > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  padding: 10px 12px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 8px;
+}
+
+.route-metrics span {
+  color: #64748b;
+
+  font-size: 8px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.4px;
+}
+
+.route-metrics strong {
+  color: #334155;
+
+  font-size: 13px;
+}
+
+
+/* =====================================================
+   ROUTE METRICS MOBILE
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+  .route-metrics {
+    grid-template-columns: 1fr;
+  }
+
+}
+/* =====================================================
+   AEROMIND — LOWER INTELLIGENCE CONSOLE
+   ===================================================== */
+
+/* -----------------------------------------------------
+   LOWER GRID
+   ----------------------------------------------------- */
+
+.lower-grid {
+  display: grid !important;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr)) !important;
+
+  gap: 14px !important;
+
+  margin-top: 16px !important;
+
+  align-items: stretch;
+}
+
+.lower-grid > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+
+/* -----------------------------------------------------
+   ALL LOWER CARDS
+   ----------------------------------------------------- */
+
+.lower-grid > .card,
+.lower-grid > section.card {
+  position: relative;
+
+  min-height: 150px;
+
+  padding: 0 !important;
+
+  overflow: hidden;
+
+  border: 1px solid #dfe5eb !important;
+  border-radius: 10px !important;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.025);
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.lower-grid > .card:hover,
+.lower-grid > section.card:hover {
+  border-color: #d5dde5 !important;
+
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.045);
+}
+
+
+/* -----------------------------------------------------
+   LOWER CARD HEADERS
+   ----------------------------------------------------- */
+
+.lower-grid > .card .card-header,
+.lower-grid > section.card .card-header {
+  min-height: 50px;
+
+  margin: 0 !important;
+
+  padding: 13px 14px;
+
+  border-bottom: 1px solid #e7ebef;
+
+  background: #f8fafc;
+}
+
+.lower-grid > .card .card-header h2,
+.lower-grid > section.card .card-header h2 {
+  color: #263442;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 0;
+}
+
+.lower-grid > .card .card-header span,
+.lower-grid > section.card .card-header span {
+  color: #8a95a3;
+
+  font-size: 7px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.6px;
+}
+
+
+/* -----------------------------------------------------
+   LOWER CARD BODY
+   ----------------------------------------------------- */
+
+.lower-grid > .card > *:not(.card-header),
+.lower-grid > section.card > *:not(.card-header) {
+  margin-left: 14px;
+  margin-right: 14px;
+}
+
+
+/* -----------------------------------------------------
+   AIRPORT INFORMATION
+   ----------------------------------------------------- */
+
+.lower-grid .info-row {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 10px 0;
+
+  border-bottom: 1px solid #edf0f3;
+
+  font-size: 9px;
+}
+
+.lower-grid .info-row:last-child {
+  border-bottom: none;
+}
+
+.lower-grid .info-row span {
+  color: #7a8795;
+}
+
+.lower-grid .info-row strong {
+  color: #334155;
+
+  font-size: 9px;
+
+  font-weight: 700;
+
+  text-align: right;
+}
+
+
+/* -----------------------------------------------------
+   DESCRIPTION
+   ----------------------------------------------------- */
+
+.lower-grid .description {
+  padding-top: 14px;
+
+  color: #687687;
+
+  font-size: 9px;
+
+  line-height: 1.6;
+}
+
+
+/* -----------------------------------------------------
+   AI DECISION SUMMARY
+   ----------------------------------------------------- */
+
+.decision-summary-card {
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #fbfcfd 100%
+    ) !important;
+}
+
+.decision-summary-card::before {
+  content: "";
+
+  display: block;
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 3px;
+  height: 100%;
+
+  background: #607589;
+}
+
+.decision-summary-card .description {
+  color: #566577;
+
+  font-size: 9px;
+
+  line-height: 1.65;
+}
+
+
+/* -----------------------------------------------------
+   ALTERNATE AIRPORT
+   ----------------------------------------------------- */
+
+.alternate-airport-card {
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #fbfcfd 100%
+    ) !important;
+}
+
+.alternate-airport-card .info-row {
+  align-items: flex-start;
+
+  padding: 9px 0;
+}
+
+.alternate-airport-card .info-row:first-of-type {
+  padding-top: 12px;
+}
+
+.alternate-airport-card .info-row span {
+  max-width: 80px;
+}
+
+.alternate-airport-card .muted {
+  max-width: 150px;
+
+  color: #687687;
+
+  font-size: 8px;
+
+  line-height: 1.45;
+
+  text-align: right;
+}
+
+
+/* -----------------------------------------------------
+   AI ANALYSIS
+   ----------------------------------------------------- */
+
+.ai-analysis-card {
+  min-height: 155px !important;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #fafbfd 100%
+    ) !important;
+}
+
+.ai-analysis-card::before {
+  content: "AI";
+
+  position: absolute;
+
+  top: 12px;
+  right: 13px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 18px;
+
+  border: 1px solid #dbe2e8;
+  border-radius: 4px;
+
+  color: #637286;
+
+  background: #ffffff;
+
+  font-size: 6px;
+  font-weight: 800;
+
+  letter-spacing: 0.5px;
+}
+
+.ai-analysis-card .description {
+  padding-top: 14px;
+
+  color: #718096;
+}
+
+
+/* -----------------------------------------------------
+   AI BRIEFING — MAKE IT THE FOCAL POINT
+   ----------------------------------------------------- */
+
+.ai-briefing-card {
+  grid-column: 1 / -1;
+
+  min-height: 260px !important;
+
+  border-color: #d6dee6 !important;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f8fafc 100%
+    ) !important;
+
+  box-shadow:
+    0 3px 12px rgba(15, 23, 42, 0.045) !important;
+}
+
+.ai-briefing-card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+  bottom: 0;
+
+  width: 3px;
+
+  background: #536a7e;
+}
+
+.ai-briefing-card .card-header {
+  min-height: 58px !important;
+
+  padding: 15px 17px !important;
+}
+
+.ai-briefing-card .card-header h2 {
+  font-size: 13px !important;
+}
+
+.ai-briefing-section {
+  margin: 15px 17px 0;
+}
+
+.ai-briefing-section h3 {
+  margin-bottom: 6px;
+
+  color: #536273;
+
+  font-size: 8px;
+
+  font-weight: 750;
+
+  letter-spacing: 0.6px;
+}
+
+.ai-briefing-section p,
+.ai-briefing-section li {
+  color: #657385;
+
+  font-size: 9px;
+
+  line-height: 1.6;
+}
+
+
+/* -----------------------------------------------------
+   AI STATUS / MODEL
+   ----------------------------------------------------- */
+
+.ai-status,
+.ai-model {
+  color: #8793a1;
+
+  font-size: 7px;
+
+  letter-spacing: 0.4px;
+}
+
+
+/* -----------------------------------------------------
+   PDF REPORT
+   ----------------------------------------------------- */
+
+.pdf-report-card {
+  grid-column: 1 / -1;
+
+  min-height: 110px !important;
+}
+
+.pdf-report-card .card-header {
+  min-height: 55px;
+
+  padding: 13px 16px;
+}
+
+
+/* -----------------------------------------------------
+   BRIEFING HISTORY
+   ----------------------------------------------------- */
+
+.briefing-history-card {
+  min-height: 230px !important;
+
+  overflow: hidden !important;
+}
+
+.briefing-history-card .card-header {
+  min-height: 55px;
+
+  padding: 13px 14px;
+}
+
+
+/* History list */
+
+.briefing-history-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 6px;
+
+  padding-top: 12px;
+
+  padding-bottom: 12px;
+}
+
+
+/* Individual history item */
+
+.briefing-history-item {
+  display: grid;
+
+  grid-template-columns:
+    72px
+    minmax(0, 1fr)
+    auto;
+
+  align-items: center;
+
+  gap: 12px;
+
+  min-height: 48px;
+
+  padding: 8px 10px;
+
+  border: 1px solid #e3e8ed;
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.briefing-history-item:hover {
+  background: #f8fafc;
+
+  border-color: #d6dee6;
+}
+
+
+/* History route */
+
+.briefing-history-route {
+  color: #334155;
+
+  font-size: 8px;
+
+  font-weight: 750;
+}
+
+
+/* History metadata */
+
+.briefing-history-meta {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.briefing-history-meta span {
+  color: #8a95a3;
+
+  font-size: 7px;
+}
+
+.briefing-history-meta strong {
+  color: #566577;
+
+  font-size: 8px;
+}
+
+
+/* History risk */
+
+.briefing-history-risk {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 42px;
+
+  padding: 4px 6px;
+
+  border: 1px solid #e1e6eb;
+  border-radius: 4px;
+
+  color: #657385;
+
+  background: #f8fafc;
+
+  font-size: 7px;
+
+  font-weight: 750;
+}
+
+
+/* View briefing */
+
+.briefing-history-item button {
+  min-width: 72px;
+
+  padding: 5px 8px;
+
+  border: 1px solid #cfd8e1;
+  border-radius: 5px;
+
+  color: #405064;
+
+  background: #ffffff;
+
+  font-size: 7px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.briefing-history-item button:hover {
+  background: #f3f6f8;
+
+  border-color: #bfcbd6;
+}
+
+
+/* -----------------------------------------------------
+   EMPTY / WAITING STATES
+   ----------------------------------------------------- */
+
+.ai-analysis-card .description,
+.briefing-history-card .description {
+  color: #8a95a3;
+
+  font-size: 8px;
+
+  line-height: 1.55;
+}
+
+
+/* -----------------------------------------------------
+   LOWER GRID — WHEN AI BRIEFING EXISTS
+   ----------------------------------------------------- */
+
+.lower-grid .ai-briefing-card {
+  margin-top: 0;
+}
+
+
+/* -----------------------------------------------------
+   RESPONSIVE
+   ----------------------------------------------------- */
+
+@media (max-width: 950px) {
+  .lower-grid {
+    grid-template-columns:
+      1fr 1fr !important;
+  }
+
+  .ai-briefing-card,
+  .pdf-report-card {
+    grid-column: 1 / -1;
+  }
+}
+
+
+@media (max-width: 650px) {
+  .lower-grid {
+    grid-template-columns: 1fr !important;
+
+    gap: 12px !important;
+  }
+
+  .ai-briefing-card,
+  .pdf-report-card {
+    grid-column: auto;
+  }
+
+  .briefing-history-item {
+    grid-template-columns: 1fr auto;
+  }
+
+  .briefing-history-route {
+    grid-column: 1 / -1;
+  }
+
+  .briefing-history-meta {
+    grid-column: 1;
+  }
+
+  .briefing-history-item button {
+    grid-column: 2;
+
+    grid-row: 2;
+  }
+}
+/* =========================================================
+   AEROMIND — LOWER INTELLIGENCE SECTION
+   Final UI cleanup
+   ========================================================= */
+
+/* ---------- LOWER GRID ---------- */
+
+.lower-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.4fr);
+  gap: 14px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+/* Every direct card gets compact natural height */
+.lower-grid > * {
+  min-width: 0;
+  align-self: start;
+}
+
+/* Remove artificial stretching */
+.lower-grid .card {
+  height: auto;
+  min-height: 0;
+  align-self: start;
+}
+
+
+/* =========================================================
+   AIRPORT + ALTERNATE
+   ========================================================= */
+
+.lower-grid .info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  min-height: 34px;
+  padding: 8px 0;
+
+  border-bottom: 1px solid #edf0f3;
+}
+
+.lower-grid .info-row:last-child {
+  border-bottom: none;
+}
+
+.lower-grid .info-row span {
+  color: #7a8795;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.lower-grid .info-row strong {
+  color: #263442;
+  font-size: 10px;
+  font-weight: 650;
+  text-align: right;
+}
+
+.lower-grid .muted {
+  max-width: 190px;
+
+  color: #697787;
+  font-size: 9px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+
+/* =========================================================
+   DECISION SUMMARY — MAIN FOCAL CARD
+   ========================================================= */
+
+.lower-grid .decision-summary-card {
+  position: relative;
+  overflow: hidden;
+
+  border-color: #d7dee6;
+}
+
+.lower-grid .decision-summary-card::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 3px;
+
+  background: #c58a36;
+}
+
+.lower-grid .decision-summary-card .card-header {
+  margin-bottom: 16px;
+}
+
+
+/* Assessment label */
+
+.lower-grid .decision-summary-card .muted {
+  display: block;
+
+  margin: 0 0 5px;
+
+  color: #7a8795;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+}
+
+
+/* Risk title */
+
+.lower-grid .decision-summary-card .risk-title {
+  margin: 0;
+
+  color: #9a651e;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.1px;
+}
+
+
+/* Route */
+
+.lower-grid .decision-summary-card .route {
+  margin-top: 8px;
+
+  color: #263442;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+
+/* Score */
+
+.lower-grid .decision-summary-card .score {
+  margin-top: 4px;
+
+  color: #17202b;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+
+/* Description */
+
+.lower-grid .decision-summary-card .description {
+  margin-top: 10px;
+
+  color: #617083;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+
+/* =========================================================
+   AI ANALYSIS
+   ========================================================= */
+
+.lower-grid .ai-analysis-card {
+  grid-column: span 2;
+}
+
+.lower-grid .ai-analysis-card .card-header {
+  margin-bottom: 12px;
+}
+
+
+/* Route summary at top */
+
+.lower-grid .ai-analysis-card > div:not(.card-header) {
+  min-width: 0;
+}
+
+
+/* AI context heading */
+
+.lower-grid .ai-analysis-card h3 {
+  margin: 15px 0 7px;
+
+  color: #263442;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* Normal text */
+
+.lower-grid .ai-analysis-card p {
+  color: #617083;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+
+/* Lists */
+
+.lower-grid .ai-analysis-card ul {
+  margin: 7px 0 12px;
+  padding-left: 17px;
+}
+
+.lower-grid .ai-analysis-card li {
+  margin-bottom: 5px;
+
+  color: #526173;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+
+/* AI status / metadata */
+
+.lower-grid .ai-analysis-card strong {
+  color: #263442;
+  font-weight: 650;
+}
+
+
+/* =========================================================
+   AEROMIND AI BRIEFING
+   ========================================================= */
+
+.lower-grid .ai-briefing-card {
+  grid-column: 1 / -1;
+
+  overflow: hidden;
+
+  border-color: #d4dce5;
+  background: #ffffff;
+}
+
+
+/* Header */
+
+.lower-grid .ai-briefing-card .card-header {
+  margin-bottom: 0;
+  padding-bottom: 13px;
+
+  border-bottom: 1px solid #e7ebef;
+}
+
+
+/* AI briefing content */
+
+.lower-grid .ai-briefing-card > div:not(.card-header) {
+  min-width: 0;
+}
+
+
+/* Section headings */
+
+.lower-grid .ai-briefing-card h3,
+.lower-grid .ai-briefing-card h4 {
+  margin: 16px 0 7px;
+
+  color: #263442;
+  font-size: 11px;
+  font-weight: 750;
+
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+}
+
+
+/* Paragraphs */
+
+.lower-grid .ai-briefing-card p {
+  margin: 6px 0;
+
+  color: #526173;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+
+/* Lists */
+
+.lower-grid .ai-briefing-card ul {
+  margin: 7px 0 12px;
+  padding-left: 18px;
+}
+
+.lower-grid .ai-briefing-card li {
+  margin-bottom: 5px;
+
+  color: #526173;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+
+/* Recommendation emphasis */
+
+.lower-grid .ai-briefing-card .recommendation,
+.lower-grid .ai-briefing-card .recommended-action {
+  margin-top: 12px;
+  padding: 12px 14px;
+
+  border: 1px solid #ead8b8;
+  border-radius: 8px;
+
+  background: #fffaf1;
+}
+
+.lower-grid .ai-briefing-card .recommendation strong,
+.lower-grid .ai-briefing-card .recommended-action strong {
+  color: #8b5d1e;
+}
+
+
+/* AI analysis section */
+
+.lower-grid .ai-briefing-card .ai-analysis {
+  margin-top: 18px;
+  padding-top: 16px;
+
+  border-top: 1px solid #e7ebef;
+}
+
+.lower-grid .ai-briefing-card .ai-analysis p {
+  white-space: pre-wrap;
+}
+
+
+/* =========================================================
+   RAW GEMINI MARKDOWN CLEANUP
+   ========================================================= */
+
+/*
+   Gemini sometimes returns markdown such as:
+   **Heading**
+   ---
+   **Notice:**
+   
+   Keep whitespace readable without letting it
+   dominate the dashboard.
+*/
+
+.lower-grid .ai-briefing-card {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   PDF REPORT
+   ========================================================= */
+
+.lower-grid .pdf-report-card {
+  grid-column: 1 / -1;
+}
+
+.lower-grid .pdf-report-card .card-header {
+  margin-bottom: 10px;
+}
+
+
+/* =========================================================
+   BRIEFING HISTORY
+   ========================================================= */
+
+.lower-grid .briefing-history-card {
+  grid-column: 1 / -1;
+}
+
+.lower-grid .briefing-history-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+
+  padding: 12px 0;
+
+  border-bottom: 1px solid #edf0f3;
+}
+
+.lower-grid .briefing-history-item:last-child {
+  border-bottom: none;
+}
+
+.lower-grid .briefing-history-item strong {
+  color: #263442;
+  font-size: 10px;
+}
+
+.lower-grid .briefing-history-item span,
+.lower-grid .briefing-history-item small {
+  color: #7a8795;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   GENERAL LOWER SECTION TYPOGRAPHY
+   ========================================================= */
+
+.lower-grid .card-header h2 {
+  color: #263442;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lower-grid .card-header span {
+  color: #8994a1;
+  font-size: 8px;
+  font-weight: 650;
+  letter-spacing: 0.45px;
+}
+
+.lower-grid .description {
+  color: #617083;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   REMOVE HUGE EMPTY SPACE
+   ========================================================= */
+
+.lower-grid > * {
+  min-height: fit-content !important;
+}
+
+.lower-grid .card {
+  min-height: 0 !important;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+  .lower-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lower-grid .decision-summary-card {
+    grid-column: 1 / -1;
+  }
+
+  .lower-grid .ai-analysis-card {
+    grid-column: 1 / -1;
+  }
+
+  .lower-grid .ai-briefing-card,
+  .lower-grid .pdf-report-card,
+  .lower-grid .briefing-history-card {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .lower-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .lower-grid > * {
+    grid-column: 1 / -1 !important;
+  }
+
+  .lower-grid .info-row {
+    min-height: 32px;
+  }
+
+  .lower-grid .ai-briefing-card {
+    padding: 14px;
+  }
+
+  .lower-grid .ai-analysis-card,
+  .lower-grid .decision-summary-card {
+    padding: 14px;
+  }
+}
+/* =========================================================
+   FINAL LOWER SECTION LAYOUT FIX
+   ========================================================= */
+
+/* Two compact cards on top */
+.lower-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+  align-items: start;
+}
+
+/* Airport Information + Alternate Airport */
+.lower-grid > :nth-child(1),
+.lower-grid > :nth-child(2) {
+  grid-column: auto;
+}
+
+/* AeroMind Decision Support — FULL WIDTH */
+.lower-grid > :nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+/* AI Analysis — FULL WIDTH */
+.lower-grid > :nth-child(4) {
+  grid-column: 1 / -1;
+}
+
+/* AI Briefing — FULL WIDTH */
+.lower-grid > :nth-child(5) {
+  grid-column: 1 / -1;
+}
+
+/* PDF Report — FULL WIDTH */
+.lower-grid > :nth-child(6) {
+  grid-column: 1 / -1;
+}
+
+/* Briefing History — FULL WIDTH */
+.lower-grid > :nth-child(7) {
+  grid-column: 1 / -1;
+}
+
+
+/* =========================================================
+   DECISION SUPPORT CARD
+   ========================================================= */
+
+.lower-grid > :nth-child(3) {
+  position: relative;
+  overflow: hidden;
+  border-color: #d7dee6;
+}
+
+.lower-grid > :nth-child(3)::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 3px;
+
+  background: #c58a36;
+}
+
+
+/* Make long AI content use the available width */
+
+.lower-grid > :nth-child(3) p {
+  max-width: 900px;
+
+  color: #526173;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.lower-grid > :nth-child(3) ul {
+  max-width: 1000px;
+
+  margin-top: 8px;
+  padding-left: 20px;
+}
+
+.lower-grid > :nth-child(3) li {
+  margin-bottom: 5px;
+
+  color: #526173;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   AI ANALYSIS
+   ========================================================= */
+
+.lower-grid > :nth-child(4) {
+  overflow: hidden;
+}
+
+.lower-grid > :nth-child(4) p {
+  max-width: 1000px;
+
+  color: #526173;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   AI BRIEFING
+   ========================================================= */
+
+.lower-grid > :nth-child(5) {
+  overflow: hidden;
+}
+
+.lower-grid > :nth-child(5) p {
+  max-width: 1050px;
+
+  color: #526173;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.lower-grid > :nth-child(5) ul {
+  max-width: 1050px;
+
+  padding-left: 20px;
+}
+
+.lower-grid > :nth-child(5) li {
+  margin-bottom: 5px;
+
+  color: #526173;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   TOP TWO CARDS
+   ========================================================= */
+
+.lower-grid > :nth-child(1),
+.lower-grid > :nth-child(2) {
+  min-height: 105px;
+  align-self: start;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .lower-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .lower-grid > * {
+    grid-column: 1 / -1 !important;
+  }
+
+}
+/* =========================================================
+   AEROMIND AI BRIEFING — PREMIUM REPORT UI
+   ========================================================= */
+
+.ai-briefing-card {
+  overflow: hidden;
+  border-color: #d5dde6;
+}
+
+
+/* ---------- HEADER ---------- */
+
+.ai-briefing-header {
+  margin-bottom: 0 !important;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e7ebef;
+}
+
+.ai-briefing-header h2 {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+.ai-header-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #6b7785;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.55px;
+}
+
+.ai-status-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+  background: #4f8b68;
+}
+
+
+/* ---------- ROUTE SUMMARY ---------- */
+
+.ai-route-summary {
+  display: grid;
+  grid-template-columns: 1.4fr 1px 1fr 1px 0.8fr;
+  align-items: center;
+  gap: 20px;
+
+  margin-top: 15px;
+  padding: 14px 16px;
+
+  border: 1px solid #e2e7ec;
+  border-radius: 9px;
+
+  background: #f8fafc;
+}
+
+.ai-route-block {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ai-route-block span {
+  color: #7a8795;
+
+  font-size: 8px;
+  font-weight: 650;
+
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.ai-route-block strong {
+  color: #263442;
+
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.ai-route-divider {
+  width: 1px;
+  height: 32px;
+
+  background: #dfe5eb;
+}
+
+
+/* ---------- RISK COLORS ---------- */
+
+.ai-risk-low-risk {
+  color: #43805b !important;
+}
+
+.ai-risk-proceed-with-caution {
+  color: #9a741f !important;
+}
+
+.ai-risk-high-risk {
+  color: #b46b26 !important;
+}
+
+.ai-risk-critical {
+  color: #b64242 !important;
+}
+
+
+/* ---------- SECTIONS ---------- */
+
+.ai-briefing-section {
+  margin-top: 18px;
+}
+
+.ai-briefing-section h3 {
+  margin: 0 0 7px;
+
+  color: #334155;
+
+  font-size: 10px;
+  font-weight: 750;
+
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+}
+
+.ai-briefing-section p {
+  max-width: 1050px;
+
+  margin: 0;
+
+  color: #526173;
+
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+
+/* ---------- LISTS ---------- */
+
+.ai-briefing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  max-width: 1050px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.ai-briefing-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  color: #526173;
+
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.ai-list-marker {
+  flex-shrink: 0;
+
+  color: #8a6a34;
+
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.ai-empty-text {
+  color: #8a95a1 !important;
+  font-style: italic;
+}
+
+
+/* ---------- RECOMMENDATION ---------- */
+
+.ai-recommendation-box {
+  max-width: 1050px;
+
+  padding: 14px 16px;
+
+  border: 1px solid #e2d0ad;
+  border-radius: 9px;
+
+  background: #fffaf1;
+}
+
+.ai-recommendation-label {
+  margin-bottom: 5px;
+
+  color: #8a6a34;
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: 0.55px;
+}
+
+.ai-recommendation-box strong {
+  display: block;
+
+  color: #8b5d1e;
+
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.ai-recommendation-box p {
+  margin-top: 7px;
+
+  color: #665a49;
+  font-size: 10px;
+}
+
+
+/* Critical */
+
+.ai-recommendation-critical {
+  border-color: #e4baba;
+  background: #fff6f6;
+}
+
+.ai-recommendation-critical .ai-recommendation-label {
+  color: #a04444;
+}
+
+.ai-recommendation-critical strong {
+  color: #a04444;
+}
+
+
+/* ---------- ALTERNATE ---------- */
+
+.ai-alternate-box {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 18px;
+
+  max-width: 900px;
+
+  padding: 12px 14px;
+
+  border: 1px solid #e1e7ed;
+  border-radius: 8px;
+
+  background: #f8fafc;
+}
+
+.ai-alternate-box div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ai-alternate-box span {
+  color: #7a8795;
+
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.ai-alternate-box strong {
+  color: #263442;
+
+  font-size: 14px;
+}
+
+.ai-alternate-box p {
+  align-self: center;
+
+  color: #526173;
+  font-size: 10px;
+}
+
+
+/* ---------- DATA COVERAGE ---------- */
+
+.ai-data-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+
+  gap: 10px;
+
+  max-width: 900px;
+}
+
+.ai-data-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  padding: 10px 12px;
+
+  border: 1px solid #e2e7ec;
+  border-radius: 8px;
+
+  background: #f8fafc;
+}
+
+.ai-data-item span {
+  color: #7a8795;
+
+  font-size: 8px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.ai-data-item strong {
+  color: #334155;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+
+/* ---------- SOURCE PILLS ---------- */
+
+.ai-source-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  margin-top: 8px;
+}
+
+.ai-source-pill {
+  padding: 5px 8px;
+
+  border: 1px solid #dfe5eb;
+  border-radius: 20px;
+
+  background: #ffffff;
+
+  color: #657181;
+
+  font-size: 8px;
+}
+
+
+/* ---------- REAL AI ANALYSIS ---------- */
+
+.ai-real-analysis {
+  padding-top: 17px;
+
+  border-top: 1px solid #e5e9ee;
+}
+
+.ai-analysis-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 10px;
+}
+
+.ai-analysis-meta span {
+  padding: 4px 7px;
+
+  border-radius: 5px;
+
+  background: #eef3f8;
+
+  color: #637286;
+
+  font-size: 7px;
+  font-weight: 700;
+
+  letter-spacing: 0.45px;
+}
+
+.ai-analysis-meta strong {
+  color: #526173;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.ai-analysis-content {
+  max-width: 1050px;
+
+  padding: 13px 15px;
+
+  border: 1px solid #e1e7ed;
+  border-radius: 8px;
+
+  background: #fafbfd;
+}
+
+.ai-analysis-content p {
+  margin: 0 0 9px;
+
+  color: #526173;
+
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.ai-analysis-content p:last-child {
+  margin-bottom: 0;
+}
+
+.ai-analysis-content h4 {
+  margin: 12px 0 6px;
+
+  color: #334155;
+
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.ai-analysis-content h4:first-child {
+  margin-top: 0;
+}
+
+
+/* ---------- FOOTER ---------- */
+
+.ai-briefing-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-top: 18px;
+  padding-top: 11px;
+
+  border-top: 1px solid #e7ebef;
+
+  color: #8a95a1;
+
+  font-size: 8px;
+}
+
+
+/* ---------- EMPTY ---------- */
+
+.ai-briefing-empty {
+  padding: 18px 0;
+
+  color: #7a8795;
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+
+/* ---------- MOBILE ---------- */
+
+@media (max-width: 700px) {
+
+  .ai-route-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .ai-route-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .ai-alternate-box {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-data-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-briefing-footer {
+    flex-direction: column;
+  }
+
+}
+/* =========================================================
+   LIVE AVIATION DATA HEADER
+   ========================================================= */
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #3f7656;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.45px;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+  background: #3f9a67;
+
+  box-shadow: 0 0 0 3px rgba(63, 154, 103, 0.10);
+}
+
+.weather-source {
+  padding: 5px 9px;
+
+  border: 1px solid #d8e1e8;
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  color: #718096;
+
+  font-size: 8px;
+  font-weight: 650;
+
+  letter-spacing: 0.35px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+  .header-status {
+    margin-top: 10px;
+  }
+
+  .header {
+    flex-direction: column;
+  }
+
+}
+/* =========================================================
+   AEROMIND — PREMIUM FLIGHT OPERATIONS PANEL
+   ========================================================= */
+
+.flight-selector {
+  position: relative;
+  overflow: hidden;
+
+  margin-bottom: 16px;
+
+  border: 1px solid #d6dee7;
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.035);
+}
+
+
+/* subtle top accent */
+
+.flight-selector::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 3px;
+
+  background: #263b50;
+}
+
+
+/* Header */
+
+.flight-selector .card-header {
+  padding: 17px 19px 13px;
+  margin-bottom: 0;
+
+  border-bottom: 1px solid #e8edf2;
+}
+
+.flight-selector .card-header h2 {
+  margin: 0;
+
+  color: #243447;
+
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: -0.1px;
+}
+
+.flight-selector .card-header p,
+.flight-selector .selector-subtitle {
+  margin-top: 4px;
+
+  color: #7a8795;
+
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.flight-selector .card-header span {
+  color: #7b8794;
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: 0.55px;
+}
+
+
+/* Form */
+
+.flight-selector-form {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    34px
+    minmax(0, 1fr)
+    auto;
+
+  align-items: end;
+
+  gap: 12px;
+
+  padding: 16px 19px 18px;
+}
+
+
+/* Input group */
+
+.flight-selector .input-group {
+  gap: 6px;
+}
+
+.flight-selector .input-group label {
+  color: #758294;
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: 0.5px;
+
+  text-transform: uppercase;
+}
+
+
+/* Select */
+
+.flight-selector .input-group select {
+  width: 100%;
+  height: 48px;
+
+  padding: 0 13px;
+
+  border: 1px solid #d7dfe7;
+  border-radius: 9px;
+
+  outline: none;
+
+  background: #f9fbfc;
+
+  color: #263442;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.flight-selector .input-group select:hover {
+  background: #ffffff;
+  border-color: #bdc9d5;
+}
+
+.flight-selector .input-group select:focus {
+  background: #ffffff;
+
+  border-color: #72869a;
+
+  box-shadow:
+    0 0 0 3px rgba(82, 105, 126, 0.08);
+}
+
+
+/* Route arrow */
+
+.flight-selector-form::after {
+  content: "→";
+
+  grid-column: 2;
+  grid-row: 1;
+
+  align-self: center;
+  justify-self: center;
+
+  margin-top: 17px;
+
+  color: #718096;
+
+  font-size: 20px;
+  font-weight: 400;
+}
+
+
+/* Make destination stay in correct position */
+
+.flight-selector-form .input-group:nth-child(2) {
+  grid-column: 3;
+}
+
+
+/* Generate button */
+
+.flight-selector .generate-button {
+  grid-column: 4;
+
+  height: 48px;
+
+  padding: 0 20px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: #1f3042;
+
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 750;
+
+  letter-spacing: 0.25px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 3px 8px rgba(31, 48, 66, 0.16);
+
+  transition:
+    transform 0.12s ease,
+    background 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.flight-selector .generate-button:hover {
+  background: #2d4358;
+
+  box-shadow:
+    0 5px 12px rgba(31, 48, 66, 0.20);
+}
+
+.flight-selector .generate-button:active {
+  transform: translateY(1px);
+}
+
+.flight-selector .generate-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   LIVE DATA STRIP
+   ========================================================= */
+
+.flight-selector::after {
+  content: "LIVE METAR  •  LIVE TAF  •  RISK ENGINE";
+
+  position: absolute;
+
+  right: 19px;
+  top: 19px;
+
+  color: #6b7a89;
+
+  font-size: 7px;
+  font-weight: 700;
+
+  letter-spacing: 0.45px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+  .flight-selector-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .flight-selector-form::after {
+    display: none;
+  }
+
+  .flight-selector .input-group:nth-child(2) {
+    grid-column: 2;
+  }
+
+  .flight-selector .generate-button {
+    grid-column: 1 / -1;
+  }
+
+  .flight-selector::after {
+    display: none;
+  }
+}
+
+
+@media (max-width: 550px) {
+
+  .flight-selector-form {
+    grid-template-columns: 1fr;
+  }
+
+  .flight-selector .input-group:nth-child(2) {
+    grid-column: 1;
+  }
+
+  .flight-selector .generate-button {
+    grid-column: 1;
+  }
+}
+/* =========================================================
+   AEROMIND — PREMIUM WEATHER PANELS
+   ========================================================= */
+
+.dashboard-grid > .card {
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* ---------- WEATHER HEADER ---------- */
+
+.dashboard-grid > .card .card-header {
+  position: relative;
+
+  padding-bottom: 11px;
+  margin-bottom: 13px;
+
+  border-bottom: 1px solid #e7ebef;
+}
+
+.dashboard-grid > .card .card-header h2 {
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.dashboard-grid > .card .card-header span {
+  font-size: 7px;
+  font-weight: 750;
+
+  color: #4f8065;
+
+  letter-spacing: 0.5px;
+}
+
+
+/* ---------- WEATHER GRID ---------- */
+
+.weather-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+
+/* ---------- METRIC CARD ---------- */
+
+.weather-grid .metric {
+  position: relative;
+
+  min-height: 76px;
+
+  padding: 11px 10px;
+
+  border: 1px solid #e0e6ec;
+  border-radius: 9px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #fafbfd 100%
+    );
+
+  text-align: left;
+
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.weather-grid .metric:hover {
+  border-color: #cbd5df;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+
+/* small top indicator */
+
+.weather-grid .metric::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 10px;
+  right: 10px;
+
+  height: 2px;
+
+  border-radius: 0 0 3px 3px;
+
+  background: #dce4eb;
+}
+
+
+/* label */
+
+.weather-grid .metric p {
+  margin: 0;
+
+  color: #84909d;
+
+  font-size: 7px;
+  font-weight: 700;
+
+  letter-spacing: 0.45px;
+
+  text-transform: uppercase;
+}
+
+
+/* main value */
+
+.weather-grid .metric strong {
+  display: block;
+
+  margin-top: 9px;
+
+  color: #263442;
+
+  font-size: 18px;
+  font-weight: 750;
+
+  line-height: 1;
+}
+
+
+/* unit / extra info */
+
+.weather-grid .metric small {
+  display: block;
+
+  margin-top: 6px;
+
+  color: #748191;
+
+  font-size: 8px;
+  line-height: 1.3;
+}
+
+
+/* ---------- LIVE DATA INDICATOR ---------- */
+
+.weather-grid .metric:first-child::after {
+  content: "LIVE";
+
+  position: absolute;
+
+  top: 9px;
+  right: 9px;
+
+  color: #4f8065;
+
+  font-size: 6px;
+  font-weight: 750;
+
+  letter-spacing: 0.4px;
+}
+
+
+/* ---------- VISIBILITY ---------- */
+
+.weather-grid .metric:nth-child(2) strong {
+  color: #31485d;
+}
+
+
+/* ---------- TEMPERATURE ---------- */
+
+.weather-grid .metric:nth-child(4) strong {
+  color: #263442;
+}
+
+
+/* ---------- WEATHER CONDITION ---------- */
+
+.weather-grid .metric:nth-child(3) strong {
+  font-size: 14px;
+
+  line-height: 1.15;
+
+  word-break: break-word;
+}
+
+
+/* =========================================================
+   DESTINATION WEATHER — SLIGHTLY DISTINCT
+   ========================================================= */
+
+.dashboard-grid > .card:nth-child(2) {
+  position: relative;
+}
+
+.dashboard-grid > .card:nth-child(2) .weather-grid .metric::before {
+  background: #dce4eb;
+}
+
+
+/* =========================================================
+   AIRPORT CODE / LOCATION LINE
+   ========================================================= */
+
+.weather-airport-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 10px;
+
+  color: #718096;
+
+  font-size: 8px;
+}
+
+.weather-airport-label strong {
+  color: #334155;
+
+  font-size: 9px;
+  font-weight: 750;
+}
+
+
+/* =========================================================
+   WEATHER STATUS
+   ========================================================= */
+
+.weather-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  margin-top: 10px;
+
+  color: #657181;
+
+  font-size: 8px;
+}
+
+.weather-status-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #4f9a6c;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .weather-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 550px) {
+
+  .weather-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .weather-grid .metric {
+    min-height: 70px;
+    padding: 10px 9px;
+  }
+
+  .weather-grid .metric strong {
+    font-size: 16px;
+  }
+
+}
+/* =========================================================
+   AEROMIND — PREMIUM RISK ASSESSMENT
+   ========================================================= */
+
+.risk-card {
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* ---------- RISK HEADER ---------- */
+
+.risk-card .card-header {
+  padding-bottom: 11px;
+  margin-bottom: 15px;
+
+  border-bottom: 1px solid #e7ebef;
+}
+
+.risk-card .card-header h2 {
+  color: #263442;
+
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.risk-card .card-header span {
+  font-size: 7px;
+  font-weight: 750;
+
+  color: #7b8794;
+
+  letter-spacing: 0.5px;
+}
+
+
+/* ---------- MAIN RISK AREA ---------- */
+
+.risk-main {
+  display: grid;
+
+  grid-template-columns: 112px minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 15px;
+
+  border: 1px solid #e0e6ec;
+  border-radius: 11px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fafbfd 0%,
+      #ffffff 100%
+    );
+}
+
+
+/* ---------- SCORE CIRCLE ---------- */
+
+.risk-score-circle {
+  position: relative;
+
+  width: 106px;
+  height: 106px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 8px solid #dfe5eb;
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  box-shadow:
+    inset 0 0 0 1px #eef2f5,
+    0 3px 10px rgba(15, 23, 42, 0.05);
+}
+
+.risk-score-circle strong {
+  color: #263442;
+
+  font-size: 29px;
+  font-weight: 800;
+
+  line-height: 1;
+}
+
+.risk-score-circle span {
+  margin-top: 5px;
+
+  color: #8994a1;
+
+  font-size: 7px;
+  font-weight: 700;
+
+  letter-spacing: 0.5px;
+
+  text-transform: uppercase;
+}
+
+
+/* ---------- RISK LEVEL ---------- */
+
+.risk-summary {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.risk-summary span {
+  color: #8994a1;
+
+  font-size: 7px;
+  font-weight: 700;
+
+  letter-spacing: 0.5px;
+
+  text-transform: uppercase;
+}
+
+.risk-summary > strong {
+  color: #334155;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  line-height: 1.2;
+}
+
+.risk-summary p {
+  margin: 4px 0 0;
+
+  color: #697787;
+
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+
+/* =========================================================
+   RISK LEVEL STATES
+   ========================================================= */
+
+.risk-low .risk-score-circle {
+  border-color: #86c99d;
+}
+
+.risk-low .risk-summary > strong {
+  color: #15803d;
+}
+
+
+.risk-caution .risk-score-circle {
+  border-color: #e6c46a;
+}
+
+.risk-caution .risk-summary > strong {
+  color: #a16207;
+}
+
+
+.risk-high .risk-score-circle {
+  border-color: #f0a35c;
+}
+
+.risk-high .risk-summary > strong {
+  color: #c2410c;
+}
+
+
+.risk-critical .risk-score-circle {
+  border-color: #ef8585;
+
+  box-shadow:
+    inset 0 0 0 1px #fee2e2,
+    0 3px 12px rgba(220, 38, 38, 0.08);
+}
+
+.risk-critical .risk-summary > strong {
+  color: #b91c1c;
+}
+
+
+/* =========================================================
+   RISK SCALE
+   ========================================================= */
+
+.risk-scale {
+  margin-top: 15px;
+  margin-bottom: 16px;
+}
+
+.risk-scale-track {
+  height: 8px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #dcefe2 0%,
+      #dcefe2 25%,
+      #f5edcf 25%,
+      #f5edcf 50%,
+      #f8dfca 50%,
+      #f8dfca 75%,
+      #f4cccc 75%,
+      #f4cccc 100%
+    );
+}
+
+.risk-scale-progress {
+  height: 100%;
+
+  min-width: 4px;
+
+  border-radius: 20px;
+
+  background: #64748b;
+
+  transition:
+    width 0.45s ease;
+}
+
+.risk-low .risk-scale-progress {
+  background: #16a34a;
+}
+
+.risk-caution .risk-scale-progress {
+  background: #ca8a04;
+}
+
+.risk-high .risk-scale-progress {
+  background: #ea580c;
+}
+
+.risk-critical .risk-scale-progress {
+  background: #dc2626;
+}
+
+.risk-scale-labels {
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-top: 5px;
+}
+
+.risk-scale-labels span {
+  color: #94a3b8;
+
+  font-size: 7px;
+  font-weight: 650;
+
+  letter-spacing: 0.3px;
+}
+
+
+/* =========================================================
+   RISK FACTORS
+   ========================================================= */
+
+.risk-factors {
+  padding-top: 13px;
+
+  border-top: 1px solid #e7ebef;
+}
+
+.risk-factors-header {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 9px;
+}
+
+.risk-factors-header h3 {
+  margin: 0;
+
+  color: #334155;
+
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.risk-factors-header span {
+  color: #94a3b8;
+
+  font-size: 7px;
+  font-weight: 650;
+
+  letter-spacing: 0.4px;
+
+  text-transform: uppercase;
+}
+
+.risk-factor-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+}
+
+.risk-factor {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 8px 9px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+
+  background: #f8fafc;
+
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.risk-factor:hover {
+  background: #ffffff;
+
+  border-color: #cbd5df;
+}
+
+.risk-factor-points {
+  min-width: 36px;
+
+  padding: 4px 5px;
+
+  border-radius: 5px;
+
+  background: #fff1f0;
+
+  color: #c2410c;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  text-align: center;
+}
+
+.risk-factor-content {
+  min-width: 0;
+}
+
+.risk-factor-content span {
+  color: #475569;
+
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   ENGINE FOOTER
+   ========================================================= */
+
+.risk-engine-info {
+  display: grid;
+
+  grid-template-columns: 1fr auto;
+
+  gap: 12px;
+
+  margin-top: 13px;
+  padding-top: 10px;
+
+  border-top: 1px solid #e7ebef;
+}
+
+.risk-engine-info > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.risk-engine-info span {
+  color: #9aa4af;
+
+  font-size: 7px;
+  font-weight: 650;
+
+  letter-spacing: 0.4px;
+
+  text-transform: uppercase;
+}
+
+.risk-engine-info strong {
+  color: #64748b;
+
+  font-size: 8px;
+  font-weight: 650;
+}
+
+
+/* =========================================================
+   NO FACTORS
+   ========================================================= */
+
+.risk-no-factors {
+  padding: 11px;
+
+  border: 1px dashed #d6dde5;
+  border-radius: 8px;
+
+  background: #f8fafc;
+}
+
+.risk-no-factors strong {
+  display: block;
+
+  color: #475569;
+
+  font-size: 9px;
+}
+
+.risk-no-factors span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #7a8795;
+
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .risk-main {
+    grid-template-columns: 90px minmax(0, 1fr);
+
+    gap: 14px;
+
+    padding: 12px;
+  }
+
+  .risk-score-circle {
+    width: 86px;
+    height: 86px;
+
+    border-width: 7px;
+  }
+
+  .risk-score-circle strong {
+    font-size: 24px;
+  }
+
+  .risk-summary > strong {
+    font-size: 12px;
+  }
+
+  .risk-engine-info {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================================================
+   AEROMIND AI — PREMIUM COMMAND HEADER
+   ========================================================= */
+
+.header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 112px;
+
+  margin-bottom: 18px;
+  padding: 22px 24px;
+
+  border: 1px solid #d9e1e9;
+  border-radius: 16px;
+
+  background:
+    radial-gradient(
+      circle at 12% 50%,
+      rgba(74, 119, 155, 0.08),
+      transparent 32%
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f8fafc 55%,
+      #f3f7fa 100%
+    );
+
+  box-shadow:
+    0 8px 24px rgba(15, 23, 42, 0.045);
+
+  overflow: hidden;
+}
+
+
+/* subtle aviation accent */
+
+.header::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 4px;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      180deg,
+      #334e68,
+      #6d8ca5
+    );
+}
+
+
+/* subtle horizontal technical line */
+
+.header::after {
+  content: "";
+
+  position: absolute;
+
+  left: 24px;
+  right: 24px;
+  bottom: 0;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      #d7e0e8 20%,
+      #d7e0e8 80%,
+      transparent
+    );
+}
+
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.header-brand {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+}
+
+
+/* =========================================================
+   AM MARK
+   ========================================================= */
+
+.header-mark {
+  position: relative;
+
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #bfcbd7;
+  border-radius: 13px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #263b4d,
+      #172938
+    );
+
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+
+  box-shadow:
+    0 6px 14px rgba(23, 41, 56, 0.16);
+}
+
+
+/* aircraft-style line */
+
+.header-mark-line {
+  position: absolute;
+
+  top: 8px;
+  left: 50%;
+
+  width: 20px;
+  height: 1px;
+
+  background: rgba(255,255,255,0.35);
+
+  transform: translateX(-50%);
+}
+
+
+/* =========================================================
+   BRAND TEXT
+   ========================================================= */
+
+.header-brand-text {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0;
+}
+
+
+.header-title-row {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+
+.header-title-row h1 {
+  margin: 0;
+
+  color: #182633;
+
+  font-size: 29px;
+  font-weight: 800;
+
+  letter-spacing: -1px;
+
+  line-height: 1;
+}
+
+
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 20px;
+
+  padding: 0 7px;
+
+  border: 1px solid #b9c8d5;
+  border-radius: 5px;
+
+  background: #edf3f7;
+
+  color: #466277;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.8px;
+}
+
+
+.header-subtitle {
+  margin: 7px 0 0;
+
+  color: #536576;
+
+  font-size: 10px;
+  font-weight: 650;
+
+  letter-spacing: 0.15px;
+}
+
+
+.header-description {
+  margin: 4px 0 0;
+
+  color: #8a97a4;
+
+  font-size: 8px;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   RIGHT SIDE
+   ========================================================= */
+
+.header-status {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  gap: 12px;
+}
+
+
+/* LIVE */
+
+.header-live-status {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+}
+
+
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: #3f7657;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.65px;
+}
+
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #4f9b6c;
+
+  box-shadow:
+    0 0 0 3px rgba(79, 155, 108, 0.10);
+}
+
+
+.weather-source {
+  padding-left: 9px;
+
+  border-left: 1px solid #d4dce4;
+
+  color: #7a8794;
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: 0.4px;
+}
+
+
+/* =========================================================
+   STATUS CHIPS
+   ========================================================= */
+
+.header-status-row {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 6px 8px;
+
+  border: 1px solid #dce3e9;
+  border-radius: 6px;
+
+  background: rgba(255,255,255,0.72);
+
+  color: #6c7b89;
+
+  font-size: 7px;
+  font-weight: 700;
+
+  letter-spacing: 0.2px;
+}
+
+
+.status-chip-dot {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: #5c9871;
+}
+
+
+/* =========================================================
+   HOVER
+   ========================================================= */
+
+.header:hover {
+  border-color: #cdd8e2;
+
+  box-shadow:
+    0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+
+.header-mark {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.header:hover .header-mark {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 8px 18px rgba(23, 41, 56, 0.20);
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+  .header {
+    min-height: auto;
+
+    padding: 20px;
+  }
+
+  .header-description {
+    display: none;
+  }
+
+  .header-status-row {
+    display: none;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  .header {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 18px;
+
+    padding: 19px;
+  }
+
+  .header-brand {
+    width: 100%;
+  }
+
+  .header-status {
+    width: 100%;
+
+    align-items: flex-start;
+  }
+
+  .header-title-row h1 {
+    font-size: 25px;
+  }
+
+  .header-mark {
+    width: 46px;
+    height: 46px;
+  }
+
+  .header-status-row {
+    display: flex;
+
+    flex-wrap: wrap;
+  }
+
+}
+
+
+/* =========================================================
+   VERY SMALL SCREENS
+   ========================================================= */
+
+@media (max-width: 400px) {
+
+  .header {
+    padding: 16px;
+  }
+
+  .header-brand {
+    gap: 11px;
+  }
+
+  .header-mark {
+    width: 42px;
+    height: 42px;
+
+    font-size: 11px;
+  }
+
+  .header-title-row h1 {
+    font-size: 22px;
+  }
+
+  .header-subtitle {
+    font-size: 8px;
+  }
+
+}
+/* =========================================================
+   AEROMIND — FINAL VISUAL THEME
+   Premium Aviation SaaS / Operations Console
+   ========================================================= */
+
+/* ---------- PAGE ---------- */
+
+body {
+  background:
+    radial-gradient(
+      circle at 50% -10%,
+      rgba(79, 112, 140, 0.07),
+      transparent 38%
+    ),
+    #f3f6f9;
+}
+
+.app {
+  max-width: 1440px;
+  padding: 26px 28px 50px;
+}
+
+
+/* ---------- USER BAR ---------- */
+
+.user-bar {
+  border-color: #d6dfe7;
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  box-shadow:
+    0 2px 7px rgba(15, 23, 42, 0.025);
+}
+
+
+/* ---------- ALL CARDS ---------- */
+
+.card {
+  border-color: #d7e0e8;
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.97);
+
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.025);
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+.card:hover {
+  border-color: #cbd6e0;
+
+  box-shadow:
+    0 5px 16px rgba(15, 23, 42, 0.045);
+}
+
+
+/* ---------- CARD HEADERS ---------- */
+
+.card-header {
+  border-bottom-color: #e5eaf0;
+}
+
+.card-header h2 {
+  color: #263747;
+  letter-spacing: -0.1px;
+}
+
+.card-header span {
+  color: #7b8997;
+}
+
+
+/* ---------- FLIGHT SELECTOR ---------- */
+
+.flight-selector {
+  border-color: #cfd9e3;
+
+  box-shadow:
+    0 4px 14px rgba(15, 23, 42, 0.045);
+}
+
+.flight-selector .input-group select {
+  background: #f8fafc;
+  border-color: #d1dbe4;
+}
+
+.flight-selector .input-group select:hover {
+  background: #ffffff;
+  border-color: #aebdca;
+}
+
+
+/* ---------- PRIMARY BUTTON ---------- */
+
+.briefing-button,
+.generate-button {
+  position: relative;
+
+  background:
+    linear-gradient(
+      135deg,
+      #24394c,
+      #172a3b
+    );
+
+  border: 1px solid #172a3b;
+
+  box-shadow:
+    0 4px 10px rgba(23, 42, 59, 0.15);
+
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.briefing-button:hover,
+.generate-button:hover {
+  background:
+    linear-gradient(
+      135deg,
+      #304a61,
+      #1e3449
+    );
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 7px 16px rgba(23, 42, 59, 0.20);
+}
+
+
+/* ---------- WEATHER / METRICS ---------- */
+
+.metric {
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #f8fafc
+  );
+
+  border-color: #dce4eb;
+}
+
+.metric strong {
+  color: #263747;
+}
+
+
+/* ---------- ROUTE MAP ---------- */
+
+.route-map-card {
+  border-color: #cfd9e3;
+
+  box-shadow:
+    0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.real-route-map {
+  border-color: #cbd6df;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.4);
+}
+
+
+/* ---------- TAF ---------- */
+
+.taf-card {
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #fafbfd 100%
+    );
+}
+
+.taf-period {
+  border-color: #e0e6ec;
+  background: #f8fafc;
+}
+
+.taf-period:hover {
+  background: #ffffff;
+  border-color: #cdd8e2;
+}
+
+
+/* ---------- NOTAM ---------- */
+
+.notam-card {
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff,
+      #fafbfd
+    );
+}
+
+.notam-item {
+  border-color: #e0e6ec;
+  background: #fafbfd;
+}
+
+.notam-item:hover {
+  background: #ffffff;
+  border-color: #cdd7e0;
+}
+
+
+/* ---------- LOWER GRID ---------- */
+
+.lower-grid {
+  gap: 16px;
+}
+
+
+/* ---------- INFO ROWS ---------- */
+
+.info-row {
+  border-bottom-color: #e7ecf1;
+}
+
+.info-row span {
+  color: #7c8997;
+}
+
+.info-row strong {
+  color: #334455;
+}
+
+
+/* ---------- AI CARDS ---------- */
+
+.ai-analysis-card,
+.ai-briefing-card {
+  border-color: #cfd9e3;
+
+  box-shadow:
+    0 4px 14px rgba(15, 23, 42, 0.035);
+}
+
+
+/* AI briefing special accent */
+
+.ai-briefing-card {
+  position: relative;
+}
+
+.ai-briefing-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #314b61,
+      #7691a7,
+      #314b61
+    );
+}
+
+
+/* ---------- SYSTEM STATUS ---------- */
+
+.system-status {
+  margin-top: 18px;
+
+  padding: 10px 14px;
+
+  border: 1px solid #d9e2e9;
+  border-radius: 8px;
+
+  background: rgba(255,255,255,0.75);
+
+  color: #71808e;
+
+  font-size: 8px;
+  font-weight: 650;
+
+  letter-spacing: 0.3px;
+
+  text-align: center;
+}
+
+
+/* ---------- SCROLLBAR ---------- */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef2f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4cfd9;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #aebbc7;
+}
+
+
+/* =========================================================
+   SUBTLE SECTION RHYTHM
+   ========================================================= */
+
+.dashboard-grid {
+  gap: 15px;
+}
+
+.dashboard-grid > .card {
+  box-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.028);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+  .app {
+    padding: 16px 12px 35px;
+  }
+
+  .card {
+    border-radius: 11px;
+  }
+
+}
+/* =========================================================
+   AEROMIND — AVIATION COMMAND HEADER
+   Aircraft + Flight Path + Operations Strip
+   ========================================================= */
+
+.header {
+  position: relative;
+  overflow: hidden;
+
+  min-height: 145px;
+
+  padding: 23px 25px 45px;
+
+  border-radius: 17px;
+
+  background:
+    radial-gradient(
+      circle at 76% 45%,
+      rgba(77, 112, 139, 0.09),
+      transparent 27%
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f7fafc 52%,
+      #f1f6f9 100%
+    );
+
+  box-shadow:
+    0 8px 28px rgba(15, 23, 42, 0.055);
+}
+
+
+/* =========================================================
+   LEFT AVIATION ACCENT
+   ========================================================= */
+
+.header::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 4px;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      180deg,
+      #233b50,
+      #7891a6
+    );
+}
+
+
+/* =========================================================
+   FLIGHT PATH
+   ========================================================= */
+
+.header-flight-path {
+  position: absolute;
+
+  right: 160px;
+  top: 22px;
+
+  width: 350px;
+  height: 75px;
+
+  pointer-events: none;
+
+  opacity: 0.65;
+}
+
+
+/* curved route */
+
+.flight-path-line {
+  position: absolute;
+
+  left: 10px;
+  right: 5px;
+  top: 29px;
+
+  height: 34px;
+
+  border-top: 1px dashed #b6c5d1;
+  border-radius: 50%;
+
+  transform:
+    rotate(-4deg)
+    skewX(-12deg);
+}
+
+
+/* route dots */
+
+.flight-path-dot {
+  position: absolute;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: #91a5b5;
+}
+
+.dot-one {
+  left: 45px;
+  top: 35px;
+}
+
+.dot-two {
+  left: 190px;
+  top: 28px;
+}
+
+.dot-three {
+  right: 32px;
+  top: 21px;
+}
+
+
+/* =========================================================
+   AIRCRAFT
+   ========================================================= */
+
+.header-aircraft {
+  position: absolute;
+
+  left: 46%;
+
+  top: 18px;
+
+  width: 24px;
+  height: 24px;
+
+  color: #526d82;
+
+  transform:
+    rotate(38deg);
+
+  animation:
+    aircraft-flight 5s ease-in-out infinite;
+}
+
+.header-aircraft svg {
+  width: 100%;
+  height: 100%;
+}
+
+
+/* subtle aircraft movement */
+
+@keyframes aircraft-flight {
+
+  0% {
+    transform:
+      translate(0, 7px)
+      rotate(38deg);
+    opacity: 0.45;
+  }
+
+  50% {
+    transform:
+      translate(65px, -5px)
+      rotate(38deg);
+    opacity: 0.85;
+  }
+
+  100% {
+    transform:
+      translate(130px, -13px)
+      rotate(38deg);
+    opacity: 0.35;
+  }
+
+}
+
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.header-brand {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+}
+
+
+/* =========================================================
+   AM LOGO
+   ========================================================= */
+
+.header-mark {
+  position: relative;
+
+  width: 53px;
+  height: 53px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #263d51,
+      #172b3c
+    );
+
+  color: white;
+
+  font-size: 13px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+
+  box-shadow:
+    0 7px 17px rgba(23, 43, 60, 0.18);
+}
+
+
+/* aviation crosshair */
+
+.header-mark-line {
+  position: absolute;
+
+  left: 10px;
+  right: 10px;
+  top: 50%;
+
+  height: 1px;
+
+  background: rgba(255,255,255,0.18);
+}
+
+.header-mark-cross {
+  position: absolute;
+
+  top: 10px;
+  bottom: 10px;
+  left: 50%;
+
+  width: 1px;
+
+  background: rgba(255,255,255,0.13);
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.header-title-row {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.header-title-row h1 {
+  margin: 0;
+
+  color: #172936;
+
+  font-size: 30px;
+  font-weight: 800;
+
+  letter-spacing: -1.1px;
+}
+
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 20px;
+
+  padding: 0 7px;
+
+  border: 1px solid #b7c8d5;
+  border-radius: 5px;
+
+  background: #edf3f7;
+
+  color: #49657a;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.8px;
+}
+
+
+/* subtitle */
+
+.header-subtitle {
+  margin: 7px 0 0;
+
+  color: #526777;
+
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.header-description {
+  margin: 4px 0 0;
+
+  color: #8a98a5;
+
+  font-size: 8px;
+}
+
+
+/* =========================================================
+   SYSTEM STATUS
+   ========================================================= */
+
+.header-status {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: flex-end;
+
+  gap: 11px;
+}
+
+.header-live-status {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+}
+
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: #3f7657;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.65px;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #4f9b6c;
+
+  box-shadow:
+    0 0 0 3px rgba(79,155,108,0.10);
+
+  animation:
+    live-pulse 2s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+}
+
+.weather-source {
+  padding-left: 9px;
+
+  border-left: 1px solid #d4dce4;
+
+  color: #7b8996;
+
+  font-size: 8px;
+  font-weight: 700;
+
+  letter-spacing: 0.4px;
+}
+
+
+/* =========================================================
+   STATUS CHIPS
+   ========================================================= */
+
+.header-status-row {
+  display: flex;
+  gap: 6px;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 6px 8px;
+
+  border: 1px solid #dce4ea;
+  border-radius: 6px;
+
+  background: rgba(255,255,255,0.78);
+
+  color: #687888;
+
+  font-size: 7px;
+  font-weight: 700;
+}
+
+.status-chip-dot {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: #5b9870;
+}
+
+
+/* =========================================================
+   AVIATION OPERATIONS STRIP
+   ========================================================= */
+
+.aviation-ops-strip {
+  position: absolute;
+
+  z-index: 4;
+
+  left: 25px;
+  right: 25px;
+  bottom: 0;
+
+  height: 33px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 17px;
+
+  border-top: 1px solid #dce4ea;
+
+  color: #82909d;
+
+  font-size: 7px;
+  font-weight: 650;
+
+  letter-spacing: 0.35px;
+}
+
+.aviation-ops-strip span {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+}
+
+.aviation-ops-strip b {
+  color: #526b7d;
+
+  font-size: 7px;
+  font-weight: 800;
+
+  letter-spacing: 0.5px;
+}
+
+.aviation-ops-strip i {
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+
+  background: #aebbc6;
+}
+
+
+/* =========================================================
+   HOVER DETAIL
+   ========================================================= */
+
+.header:hover .header-aircraft {
+  color: #405e73;
+}
+
+.header:hover .flight-path-line {
+  border-color: #9eb2c1;
+}
+
+.header:hover .header-mark {
+  box-shadow:
+    0 9px 21px rgba(23,43,60,0.23);
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .header-flight-path {
+    right: 90px;
+    width: 270px;
+  }
+
+  .aviation-ops-strip {
+    gap: 10px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+  .header {
+    min-height: 190px;
+
+    padding: 20px 18px 48px;
+  }
+
+  .header-flight-path {
+    right: -30px;
+    top: 12px;
+
+    width: 250px;
+
+    opacity: 0.25;
+  }
+
+  .header-brand {
+    gap: 11px;
+  }
+
+  .header-mark {
+    width: 46px;
+    height: 46px;
+  }
+
+  .header-title-row h1 {
+    font-size: 25px;
+  }
+
+  .header-description {
+    display: none;
+  }
+
+  .header-status {
+    align-items: flex-start;
+  }
+
+  .header-status-row {
+    flex-wrap: wrap;
+  }
+
+  .aviation-ops-strip {
+    left: 18px;
+    right: 18px;
+
+    gap: 9px;
+
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .aviation-ops-strip span:nth-of-type(n + 3),
+  .aviation-ops-strip i:nth-of-type(n + 2) {
+    display: none;
+  }
+
 }

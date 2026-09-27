@@ -1,4 +1,4 @@
-function AlternateAirport() {
+function AlternateAirport({ alternate }) {
   return (
     <div className="card">
       <div className="card-header">
@@ -7,13 +7,13 @@ function AlternateAirport() {
 
       <div className="info-row">
         <span>Suggested</span>
-        <strong>VAJJ</strong>
+        <strong>{alternate.airport}</strong>
       </div>
 
       <div className="info-row">
         <span>Reason</span>
         <span className="muted">
-          Weather / operational backup
+          {alternate.reason}
         </span>
       </div>
     </div>

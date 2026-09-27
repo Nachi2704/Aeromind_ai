@@ -7,17 +7,17 @@ function AirportInfo({ departure }) {
 
       <div className="info-row">
         <span>Departure</span>
-        <strong>{departure}</strong>
+        <strong>{departure.code}</strong>
       </div>
 
       <div className="info-row">
         <span>Runway</span>
-        <strong>09 / 27</strong>
+        <strong>{departure.runway}</strong>
       </div>
 
       <div className="info-row">
         <span>Elevation</span>
-        <strong>14 ft</strong>
+        <strong>{departure.elevation}</strong>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import "./App.css";
 
@@ -19,9 +20,7 @@ import BriefingHistory from "./components/BriefingHistory";
 import Login from "./components/Login";
 import PDFReport from "./components/PDFReport";
 
-import {
-  buildFlightRoute,
-} from "./data/flightData";
+import { buildFlightRoute } from "./data/flightData";
 import generateDecisionBriefing from "./data/decisionEngine";
 import buildAIContext from "./data/aiContext";
 import generateAIBriefing from "./data/aiBriefingEngine";
@@ -42,12 +41,9 @@ function App() {
   // =====================================================
 
   const [user, setUser] = useState(() => {
-    const savedUser =
-      localStorage.getItem("aeromind_user");
+    const savedUser = localStorage.getItem("aeromind_user");
 
-    if (!savedUser) {
-      return null;
-    }
+    if (!savedUser) return null;
 
     try {
       return JSON.parse(savedUser);
@@ -61,70 +57,53 @@ function App() {
   // ROUTE SELECTION
   // =====================================================
 
-  const [departure, setDeparture] =
-    useState("VABB");
-
-  const [destination, setDestination] =
-    useState("VIDP");
+  const [departure, setDeparture] = useState("VABB");
+  const [destination, setDestination] = useState("VIDP");
 
 
   // =====================================================
   // UI STATE
   // =====================================================
 
-  const [briefingGenerated, setBriefingGenerated] =
-    useState(false);
+  const [briefingGenerated, setBriefingGenerated] = useState(false);
+  const [aiLoading, setAiLoading] = useState(false);
 
-  const [aiLoading, setAiLoading] =
-    useState(false);
-
-  const [aiError, setAiError] =
-    useState(null);
+  const [aiError, setAiError] = useState(null);
+  const [aiNotice, setAiNotice] = useState(null);
 
 
   // =====================================================
   // LIVE AVIATION DATA
   // =====================================================
 
-  const [metar, setMetar] =
-    useState(null);
+  const [metar, setMetar] = useState(null);
+  const [destinationMetar, setDestinationMetar] = useState(null);
 
-  const [destinationMetar, setDestinationMetar] =
-    useState(null);
+  const [taf, setTaf] = useState(undefined);
+  const [destinationTaf, setDestinationTaf] = useState(undefined);
 
-  const [taf, setTaf] =
-    useState(undefined);
+  const [risk, setRisk] = useState(null);
 
-  const [destinationTaf, setDestinationTaf] =
-    useState(undefined);
+  const [notams, setNotams] = useState([]);
+  const [notamsLoading, setNotamsLoading] = useState(true);
 
-  const [risk, setRisk] =
-    useState(null);
-
-  const [notams, setNotams] =
-    useState([]);
-
-  const [notamsLoading, setNotamsLoading] =
-    useState(true);
+  const [aviationDataLoading, setAviationDataLoading] = useState(false);
+  const [riskError, setRiskError] = useState(null);
 
 
   // =====================================================
   // BRIEFING / HISTORY
   // =====================================================
 
-  const [briefing, setBriefing] =
-    useState(null);
-
-  const [historyRefreshKey, setHistoryRefreshKey] =
-    useState(0);
+  const [briefing, setBriefing] = useState(null);
+  const [historyRefreshKey, setHistoryRefreshKey] = useState(0);
 
 
   // =====================================================
   // DYNAMIC ROUTE
   // =====================================================
 
-  const selectedFlight =
-  buildFlightRoute(
+  const selectedFlight = buildFlightRoute(
     departure,
     destination
   );
@@ -135,369 +114,398 @@ function App() {
   // =====================================================
 
   useEffect(() => {
-    if (!user) {
-      return;
-    }
+    if (!user) return;
 
-    const fetchAviationData =
-      async () => {
+    let cancelled = false;
 
-        setMetar(null);
-        setDestinationMetar(null);
+    const fetchAviationData = async () => {
+      setAviationDataLoading(true);
 
-        setTaf(undefined);
-        setDestinationTaf(undefined);
+      setMetar(null);
+      setDestinationMetar(null);
 
-        setRisk(null);
+      setTaf(undefined);
+      setDestinationTaf(undefined);
 
-        setNotams([]);
-        setNotamsLoading(true);
+      setRisk(null);
+      setRiskError(null);
 
-        setBriefing(null);
-        setBriefingGenerated(false);
+      setNotams([]);
+      setNotamsLoading(true);
 
-        setAiError(null);
+      setBriefing(null);
+      setBriefingGenerated(false);
 
+      setAiError(null);
+      setAiNotice(null);
 
-        // ================================================
-        // DEPARTURE METAR
-        // ================================================
+      // Same airport validation
+      if (departure === destination) {
+        setRiskError(
+          "Departure and destination airports must be different."
+        );
 
-        try {
-          const data =
-            await getMetar(
-              departure
-            );
+        setAviationDataLoading(false);
+        setNotamsLoading(false);
+        return;
+      }
 
+      // ================================================
+      // DEPARTURE METAR
+      // ================================================
+
+      try {
+        const data = await getMetar(departure);
+
+        if (!cancelled) {
           setMetar(
-            data?.[0] ?? null
+            Array.isArray(data) ? data[0] ?? null : data ?? null
           );
-        } catch (error) {
-          console.error(
-            "Departure METAR error:",
-            error
-          );
-
-          setMetar(null);
         }
+      } catch (error) {
+        console.error("Departure METAR error:", error);
+
+        if (!cancelled) setMetar(null);
+      }
 
 
-        // ================================================
-        // DESTINATION METAR
-        // ================================================
+      // ================================================
+      // DESTINATION METAR
+      // ================================================
 
-        try {
-          const data =
-            await getMetar(
-              destination
-            );
+      try {
+        const data = await getMetar(destination);
 
+        if (!cancelled) {
           setDestinationMetar(
-            data?.[0] ?? null
+            Array.isArray(data) ? data[0] ?? null : data ?? null
           );
-        } catch (error) {
-          console.error(
-            "Destination METAR error:",
-            error
-          );
-
-          setDestinationMetar(null);
         }
+      } catch (error) {
+        console.error("Destination METAR error:", error);
+
+        if (!cancelled) setDestinationMetar(null);
+      }
 
 
-        // ================================================
-        // DEPARTURE TAF
-        // ================================================
+      // ================================================
+      // DEPARTURE TAF
+      // ================================================
 
-        try {
-          const data =
-            await getTaf(
-              departure
-            );
+      try {
+        const data = await getTaf(departure);
 
+        if (!cancelled) {
           setTaf(
-            data?.[0] ?? null
+            Array.isArray(data) ? data[0] ?? null : data ?? null
           );
-        } catch (error) {
-          console.error(
-            "Departure TAF error:",
-            error
-          );
-
-          setTaf(null);
         }
+      } catch (error) {
+        console.error("Departure TAF error:", error);
+
+        if (!cancelled) setTaf(null);
+      }
 
 
-        // ================================================
-        // DESTINATION TAF
-        // ================================================
+      // ================================================
+      // DESTINATION TAF
+      // ================================================
 
-        try {
-          const data =
-            await getTaf(
-              destination
-            );
+      try {
+        const data = await getTaf(destination);
 
+        if (!cancelled) {
           setDestinationTaf(
-            data?.[0] ?? null
+            Array.isArray(data) ? data[0] ?? null : data ?? null
           );
-        } catch (error) {
-          console.error(
-            "Destination TAF error:",
-            error
-          );
-
-          setDestinationTaf(null);
         }
+      } catch (error) {
+        console.error("Destination TAF error:", error);
+
+        if (!cancelled) setDestinationTaf(null);
+      }
 
 
-        // ================================================
-        // ROUTE RISK
-        // ================================================
+      // ================================================
+      // ROUTE RISK
+      // ================================================
 
-        try {
-          const data =
-            await getRisk(
-              departure,
-              destination
+      try {
+        const data = await getRisk(departure, destination);
+
+        if (!cancelled) {
+          if (data && typeof data === "object" && !data.error) {
+            setRisk(data);
+            setRiskError(null);
+          } else {
+            setRisk(null);
+            setRiskError(
+              data?.message ||
+              data?.error ||
+              "Risk API did not return valid risk information."
             );
-
-          setRisk(data);
-        } catch (error) {
-          console.error(
-            "Risk API error:",
-            error
-          );
-
-          setRisk(null);
+          }
         }
+      } catch (error) {
+        console.error("Risk API error:", error);
+
+        if (!cancelled) {
+          setRisk(null);
+          setRiskError(
+            error.message || "Unable to retrieve route risk data."
+          );
+        }
+      }
 
 
-        // ================================================
-        // NOTAMS
-        // ================================================
+      // ================================================
+      // DEPARTURE AND DESTINATION NOTAMS
+      // ================================================
 
-        try {
-          const [
-            departureData,
-            destinationData,
-          ] = await Promise.all([
+      try {
+        const [departureData, destinationData] =
+          await Promise.all([
             getNotams(departure),
             getNotams(destination),
           ]);
 
+        if (!cancelled) {
+          const departureNotams = (
+            departureData?.notams || []
+          ).map((notam) => ({
+            ...notam,
+            airport: departure,
+            location: "Departure",
+          }));
 
-          const departureNotams =
-            (
-              departureData?.notams ||
-              []
-            ).map((notam) => ({
-              ...notam,
-              airport: departure,
-              location: "Departure",
-            }));
-
-
-          const destinationNotams =
-            (
-              destinationData?.notams ||
-              []
-            ).map((notam) => ({
-              ...notam,
-              airport: destination,
-              location: "Destination",
-            }));
-
+          const destinationNotams = (
+            destinationData?.notams || []
+          ).map((notam) => ({
+            ...notam,
+            airport: destination,
+            location: "Destination",
+          }));
 
           setNotams([
             ...departureNotams,
             ...destinationNotams,
           ]);
+        }
+      } catch (error) {
+        console.error("NOTAM API error:", error);
 
-        } catch (error) {
-          console.error(
-            "NOTAM API error:",
-            error
-          );
-
-          setNotams([]);
-
-        } finally {
+        if (!cancelled) setNotams([]);
+      } finally {
+        if (!cancelled) {
           setNotamsLoading(false);
         }
-      };
+      }
 
+      if (!cancelled) {
+        setAviationDataLoading(false);
+      }
+    };
 
     fetchAviationData();
 
-  }, [
-    user,
-    departure,
-    destination,
-  ]);
+    return () => {
+      cancelled = true;
+    };
+
+  }, [user, departure, destination]);
 
 
   // =====================================================
-  // GENERATE AI BRIEFING
+  // GENERATE PRE-FLIGHT BRIEFING
   // =====================================================
 
   const generateBriefing = async () => {
+    if (aiLoading) return;
 
-    if (
-      !risk ||
-      !selectedFlight
-    ) {
+    setAiError(null);
+    setAiNotice(null);
+
+    // ================================================
+    // VALIDATE ROUTE
+    // ================================================
+
+    if (!selectedFlight) {
       setAiError(
-        "Route or aviation risk data is not available yet."
+        "Selected route is not available in the AeroMind airport database."
       );
-
       return;
     }
 
+    if (departure === destination) {
+      setAiError(
+        "Departure and destination airports cannot be the same."
+      );
+      return;
+    }
+
+    // ================================================
+    // VALIDATE RISK DATA
+    // ================================================
+
+   if (!risk || risk.status !== "READY") {
+  setAiError(
+    risk?.assessment ||
+    riskError ||
+    "Route risk assessment is unavailable. Please check aviation data."
+  );
+  return;
+}
 
     setAiLoading(true);
-    setAiError(null);
-
 
     try {
-
       // ================================================
-      // SOFTWARE DECISION ENGINE
-      // ================================================
-
-      const generatedBriefing =
-        generateDecisionBriefing({
-          departure,
-          destination,
-          risk,
-          notams,
-          departureMetar: metar,
-          destinationMetar,
-          departureTaf: taf,
-          destinationTaf,
-        });
-
-
-      // ================================================
-      // AI CONTEXT
+      // STEP 1: SOFTWARE DECISION ENGINE
       // ================================================
 
-      const aiContext =
-        buildAIContext({
-          departure,
-          destination,
-          departureMetar: metar,
-          destinationMetar,
-          departureTaf: taf,
-          destinationTaf,
-          risk,
-          notams,
-          alternate:
-            selectedFlight.alternate,
-        });
-
+      const generatedBriefing = generateDecisionBriefing({
+        departure,
+        destination,
+        risk,
+        notams,
+        departureMetar: metar,
+        destinationMetar,
+        departureTaf: taf,
+        destinationTaf,
+      });
 
       // ================================================
-      // GEMINI AI
+      // STEP 2: BUILD AI CONTEXT
       // ================================================
 
-      const aiResult =
-        await analyzeWithAI(
-          aiContext
-        );
-
-
-      // ================================================
-      // LOCAL AI BRIEFING STRUCTURE
-      // ================================================
-
-      let aiBriefing =
-        generateAIBriefing(
-          aiContext
-        );
-
+      const aiContext = buildAIContext({
+        departure,
+        destination,
+        departureMetar: metar,
+        destinationMetar,
+        departureTaf: taf,
+        destinationTaf,
+        risk,
+        notams,
+        alternate: selectedFlight.alternate,
+      });
 
       // ================================================
-      // MERGE REAL GEMINI RESPONSE
+      // STEP 3: LOCAL AI BRIEFING
       // ================================================
 
-      if (
-        aiResult?.status ===
-        "AI_ANALYSIS_COMPLETE"
-      ) {
-        aiBriefing = {
-          ...aiBriefing,
+      let aiBriefing = generateAIBriefing(aiContext);
 
-          model:
-            aiResult.model,
+      let aiResult = {
+        status: "AI_NOT_CONFIGURED",
+        message: "Local AeroMind analysis generated.",
+      };
 
-          realAIAnalysis:
-            aiResult.analysis,
+      // ================================================
+      // STEP 4: GEMINI AI
+      // Gemini failure must not stop local briefing
+      // ================================================
+
+      try {
+        const result = await analyzeWithAI(aiContext);
+
+        if (result) {
+          aiResult = result;
+        }
+
+        if (result?.status === "AI_ANALYSIS_COMPLETE") {
+          aiBriefing = {
+            ...aiBriefing,
+            model: result.model,
+            realAIAnalysis: result.analysis,
+          };
+        } else if (
+          result?.status === "AI_ANALYSIS_UNAVAILABLE"
+        ) {
+          setAiNotice(
+            result.message ||
+            "Gemini is temporarily unavailable. The local AeroMind briefing is still available."
+          );
+        } else if (
+          result?.status === "AI_NOT_CONFIGURED"
+        ) {
+          setAiNotice(
+            result.message ||
+            "Gemini API is not configured. The local briefing has been generated."
+          );
+        } else if (result?.message) {
+          setAiNotice(result.message);
+        }
+
+      } catch (aiError) {
+        console.error("Gemini API error:", aiError);
+
+        aiResult = {
+          status: "AI_ANALYSIS_UNAVAILABLE",
+          message:
+            aiError.message ||
+            "Gemini AI service is temporarily unavailable.",
         };
+
+        setAiNotice(
+          "Gemini AI is currently unavailable. AeroMind generated the local software-based briefing instead."
+        );
       }
 
-
       // ================================================
-      // FINAL BRIEFING
+      // STEP 5: FINAL BRIEFING
       // ================================================
 
       const finalBriefing = {
         ...generatedBriefing,
-
         aiContext,
-
         aiBriefing,
-
         aiResult,
       };
 
-
       // ================================================
-      // SAVE TO DATABASE
-      // ================================================
-
-      await saveBriefing(
-        finalBriefing
-      );
-
-
-      // ================================================
-      // UPDATE UI
+      // STEP 6: UPDATE DASHBOARD
+      // Do this before attempting database save
       // ================================================
 
-      setBriefing(
-        finalBriefing
-      );
+      setBriefing(finalBriefing);
+      setBriefingGenerated(true);
 
-      setBriefingGenerated(
-        true
-      );
+      // ================================================
+      // STEP 7: SAVE BRIEFING
+      // Saving failure must not erase the briefing
+      // ================================================
 
-      setHistoryRefreshKey(
-        (value) => value + 1
-      );
+      try {
+        await saveBriefing(finalBriefing);
+
+        setHistoryRefreshKey((value) => value + 1);
+
+      } catch (saveError) {
+        console.error("Save briefing error:", saveError);
+
+        setAiNotice((previous) =>
+          [
+            previous,
+            "Briefing generated successfully, but it could not be saved to briefing history.",
+          ]
+            .filter(Boolean)
+            .join(" ")
+        );
+      }
+
+      // Briefing is available even if Gemini or saving fails
 
     } catch (error) {
-
-      console.error(
-        "AI briefing error:",
-        error
-      );
+      console.error("Briefing generation error:", error);
 
       setAiError(
         error.message ||
-        "Unable to generate AI analysis."
+        "Unable to generate the AeroMind pre-flight briefing."
       );
 
     } finally {
-
       setAiLoading(false);
-
-      setTimeout(() => {
-        setBriefingGenerated(
-          false
-        );
-      }, 2500);
     }
   };
 
@@ -506,12 +514,15 @@ function App() {
   // LOGIN
   // =====================================================
 
-  const handleLogin = (
-    loggedInUser
-  ) => {
-    setUser(
-      loggedInUser
-    );
+  const handleLogin = (loggedInUser) => {
+    setUser(loggedInUser);
+
+    if (loggedInUser) {
+      localStorage.setItem(
+        "aeromind_user",
+        JSON.stringify(loggedInUser)
+      );
+    }
   };
 
 
@@ -520,16 +531,12 @@ function App() {
   // =====================================================
 
   const handleLogout = () => {
-
-    localStorage.removeItem(
-      "aeromind_token"
-    );
-
-    localStorage.removeItem(
-      "aeromind_user"
-    );
+    localStorage.removeItem("aeromind_token");
+    localStorage.removeItem("aeromind_user");
 
     setUser(null);
+    setBriefing(null);
+    setRisk(null);
   };
 
 
@@ -538,13 +545,7 @@ function App() {
   // =====================================================
 
   if (!user) {
-    return (
-      <Login
-        onLogin={
-          handleLogin
-        }
-      />
-    );
+    return <Login onLogin={handleLogin} />;
   }
 
 
@@ -557,462 +558,259 @@ function App() {
 
       <Header />
 
-
-      {/* ==============================================
-          USER BAR
-      ============================================== */}
+      {/* USER BAR */}
 
       <div className="user-bar">
-
         <div>
+          <span>Logged in as</span>
 
-          <span>
-            Logged in as
-          </span>
+          <strong>{user.name}</strong>
 
-          <strong>
-            {user.name}
-          </strong>
-
-          <small>
-            {user.email}
-          </small>
-
+          <small>{user.email}</small>
         </div>
-
 
         <button
           type="button"
           className="logout-button"
-          onClick={
-            handleLogout
-          }
+          onClick={handleLogout}
         >
           Logout
         </button>
-
       </div>
 
 
-      {/* ==============================================
-          FLIGHT SELECTOR
-      ============================================== */}
+      {/* FLIGHT SELECTOR */}
 
       <FlightSelector
-        departure={
-          departure
-        }
-
-        destination={
-          destination
-        }
-
-        setDeparture={
-          setDeparture
-        }
-
-        setDestination={
-          setDestination
-        }
-
-        generateBriefing={
-          generateBriefing
-        }
-
+        departure={departure}
+        destination={destination}
+        setDeparture={setDeparture}
+        setDestination={setDestination}
+        generateBriefing={generateBriefing}
         briefingGenerated={
-          briefingGenerated ||
-          aiLoading
+          briefingGenerated || aiLoading
         }
       />
 
 
-      {/* ==============================================
-          AI ERROR
-      ============================================== */}
+      {/* DATA LOADING STATUS */}
+
+      {aviationDataLoading && (
+        <div className="card">
+          <p className="description">
+            Loading live aviation information for {departure} and {destination}...
+          </p>
+        </div>
+      )}
+
+
+      {/* AI ERROR */}
 
       {aiError && (
         <div className="card">
-
           <div className="card-header">
-
-            <h2>
-              AI Analysis Error
-            </h2>
-
-            <span>
-              ERROR
-            </span>
-
+            <h2>Briefing Generation Error</h2>
+            <span>ERROR</span>
           </div>
 
           <p className="description">
             {aiError}
           </p>
-
         </div>
       )}
 
 
-      {/* ==============================================
-          ROUTE VALIDATION
-      ============================================== */}
+      {/* AI NOTICE */}
+
+      {aiNotice && (
+        <div className="card">
+          <div className="card-header">
+            <h2>AI Analysis Notice</h2>
+            <span>NOTICE</span>
+          </div>
+
+          <p className="description">
+            {aiNotice}
+          </p>
+        </div>
+      )}
+
+
+      {/* ROUTE VALIDATION */}
 
       {!selectedFlight ? (
 
         <div className="card">
-
           <div className="card-header">
-
-            <h2>
-              Route Unavailable
-            </h2>
-
-            <span>
-              ROUTE
-            </span>
-
+            <h2>Route Unavailable</h2>
+            <span>ROUTE</span>
           </div>
 
           <p className="description">
-            Please select two different airports
-            from the available AeroMind airport database.
+            Please select two different airports from the available AeroMind airport database.
           </p>
-
         </div>
 
       ) : (
 
         <>
 
-          {/* ==========================================
-              MAIN DASHBOARD
-          ========================================== */}
+          {/* MAIN DASHBOARD */}
 
           <main className="dashboard-grid">
 
-
-            {/* ========================================
-                DEPARTURE WEATHER
-            ======================================== */}
-
             <WeatherCard
-              weather={
-                selectedFlight.weather
-              }
-
-              metar={
-                metar
-              }
+              weather={selectedFlight.weather}
+              metar={metar}
             />
-
-
-            {/* ========================================
-                DESTINATION WEATHER
-            ======================================== */}
 
             <DestinationWeatherCard
-              metar={
-                destinationMetar
-              }
-
-              airport={
-                destination
-              }
+              metar={destinationMetar}
+              airport={destination}
             />
-
-
-            {/* ========================================
-                DEPARTURE TAF
-            ======================================== */}
 
             <TAFCard
-              taf={
-                taf
-              }
-
-              airport={
-                departure
-              }
+              taf={taf}
+              airport={departure}
             />
-
-
-            {/* ========================================
-                DESTINATION TAF
-            ======================================== */}
 
             <TAFCard
-              taf={
-                destinationTaf
-              }
-
-              airport={
-                destination
-              }
+              taf={destinationTaf}
+              airport={destination}
             />
-
-
-            {/* ========================================
-                RISK
-            ======================================== */}
 
             <RiskCard
-              risk={
-                risk
-              }
+              risk={risk}
             />
-
-
-            {/* ========================================
-                NOTAMS
-            ======================================== */}
 
             <NotamCard
-              notams={
-                notams
-              }
-
-              loading={
-                notamsLoading
-              }
+              notams={notams}
+              loading={notamsLoading}
             />
-
-
-            {/* ========================================
-                ROUTE MAP
-            ======================================== */}
 
             <RouteMap
-              departure={
-                selectedFlight.departure
-              }
-
-              destination={
-                selectedFlight.destination
-              }
-
-              terrain={
-                selectedFlight.terrain
-              }
+              departure={selectedFlight.departure}
+              destination={selectedFlight.destination}
+              terrain={selectedFlight.terrain}
             />
 
-
-            {/* ========================================
-                ROUTE INTELLIGENCE
-            ======================================== */}
-
             <RouteIntelligence
-              departure={
-                departure
-              }
-
-              destination={
-                destination
-              }
-
-              departureMetar={
-                metar
-              }
-
-              destinationMetar={
-                destinationMetar
-              }
-
-              departureTaf={
-                taf
-              }
-
-              destinationTaf={
-                destinationTaf
-              }
-
-              risk={
-                risk
-              }
-
-              alternate={
-                selectedFlight.alternate
-              }
+              departure={departure}
+              destination={destination}
+              departureMetar={metar}
+              destinationMetar={destinationMetar}
+              departureTaf={taf}
+              destinationTaf={destinationTaf}
+              risk={risk}
+              alternate={selectedFlight.alternate}
             />
 
           </main>
 
 
-          {/* ==========================================
-              LOWER GRID
-          ========================================== */}
+          {/* LOWER DASHBOARD */}
 
           <section className="lower-grid">
 
-
-            {/* ========================================
-                AIRPORT INFORMATION
-            ======================================== */}
-
             <AirportInfo
-              departure={
-                selectedFlight.departure
-              }
+              departure={selectedFlight.departure}
             />
-
-
-            {/* ========================================
-                ALTERNATE AIRPORT
-            ======================================== */}
 
             <AlternateAirport
-              alternate={
-                selectedFlight.alternate
-              }
+              alternate={selectedFlight.alternate}
             />
-
-
-            {/* ========================================
-                SOFTWARE DECISION SUMMARY
-            ======================================== */}
 
             <DecisionSummary
-              briefing={
-                briefing
-              }
+              briefing={briefing}
             />
 
-
-            {/* ========================================
-                AI ANALYSIS
-            ======================================== */}
-
-            <AIAnalysis
-              aiContext={
-                briefing?.aiContext
-              }
-            />
-
-
-            {/* ========================================
-                AI BRIEFING
-            ======================================== */}
-
+           <AIAnalysis
+  aiContext={briefing?.aiContext}
+  aiResult={briefing?.aiResult}
+/>
             <AIBriefing
-              aiBriefing={
-                briefing?.aiBriefing
-              }
+              aiBriefing={briefing?.aiBriefing}
             />
 
 
-            {/* ========================================
-                PDF REPORT
-            ======================================== */}
+            {/* PDF REPORT */}
 
             {briefing && (
-
               <section className="card pdf-report-card">
 
                 <div className="card-header">
-
                   <div>
-
-                    <h2>
-                      Pre-Flight Report
-                    </h2>
+                    <h2>Pre-Flight Report</h2>
 
                     <p className="selector-subtitle">
-                      Export the current operational
-                      briefing as a PDF report.
+                      Export the current operational briefing as a PDF report.
                     </p>
-
                   </div>
 
-                  <span>
-                    REPORT
-                  </span>
-
+                  <span>REPORT</span>
                 </div>
 
-
                 <PDFReport
-                  briefing={
-                    briefing
-                  }
-
-                  departure={
-                    departure
-                  }
-
-                  destination={
-                    destination
-                  }
-
-                  metar={
-                    metar
-                  }
-
-                  destinationMetar={
-                    destinationMetar
-                  }
-
-                  taf={
-                    taf
-                  }
-
-                  destinationTaf={
-                    destinationTaf
-                  }
-
-                  risk={
-                    risk
-                  }
-
-                  notams={
-                    notams
-                  }
-
-                  selectedFlight={
-                    selectedFlight
-                  }
+                  briefing={briefing}
+                  departure={departure}
+                  destination={destination}
+                  metar={metar}
+                  destinationMetar={destinationMetar}
+                  taf={taf}
+                  destinationTaf={destinationTaf}
+                  risk={risk}
+                  notams={notams}
+                  selectedFlight={selectedFlight}
                 />
 
               </section>
-
             )}
 
 
-            {/* ========================================
-                BRIEFING HISTORY
-            ======================================== */}
+            {/* BRIEFING HISTORY */}
 
             <BriefingHistory
-              refreshKey={
-                historyRefreshKey
-              }
+              refreshKey={historyRefreshKey}
             />
 
           </section>
 
         </>
-
       )}
 
 
-      {/* ==============================================
-          SYSTEM STATUS
-      ============================================== */}
+      {/* SYSTEM STATUS */}
 
       <div className="system-status">
 
         {aiLoading
-          ? `Generating AI analysis for ${departure} → ${destination}...`
+          ? `Generating AeroMind briefing for ${departure} → ${destination}...`
 
           : briefingGenerated
           ? `Pre-flight briefing generated for ${departure} → ${destination}`
 
-          : `System ready · Live aviation data connected`
+          : aviationDataLoading
+          ? "Retrieving aviation data..."
+
+          : riskError
+          ? `Risk data unavailable: ${riskError}`
+
+          : `System ready · ${departure} → ${destination}`
         }
 
+      </div>
+
+
+      {/* SAFETY DISCLAIMER */}
+
+      <div className="system-status">
+        AeroMind AI is an operational decision-support prototype.
+        It does not replace pilots, official aviation publications,
+        ATC instructions, or required operational approvals.
       </div>
 
     </div>
   );
 }
-
 
 export default App;

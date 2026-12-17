@@ -1,3 +1,4 @@
+
 const {
   GoogleGenAI,
 } = require("@google/genai");
@@ -15,14 +16,49 @@ if (GEMINI_API_KEY) {
   });
 }
 
+// Retry configuration
+const MAX_RETRIES = 3;
+
+const RETRY_DELAYS = [
+  2000,
+  5000,
+  10000,
+];
+
+// Wait helper
+function delay(ms) {
+  return new Promise((resolve) =>
+    setTimeout(resolve, ms)
+  );
+}
+
+// Identify temporary API errors
+function isTemporaryError(error) {
+  const status = Number(
+    error.status ||
+    error.code ||
+    error.error?.code
+  );
+
+  return (
+    status === 429 ||
+    status === 500 ||
+    status === 502 ||
+    status === 503 ||
+    status === 504
+  );
+}
+
+// Gemini AI analysis
 async function generateAIAnalysis(context) {
+
   if (!context) {
     throw new Error(
       "AI context is required."
     );
   }
 
-  if (!GEMINI_API_KEY) {
+  if (!GEMINI_API_KEY || !client) {
     return {
       status: "AI_NOT_CONFIGURED",
       message:
@@ -74,28 +110,77 @@ briefing.
 
 Aviation context:
 
-${JSON.stringify(
-  context,
-  null,
-  2
-)}
+${JSON.stringify(context, null, 2)}
 `;
 
-  const response =
-    await client.models.generateContent({
-      model: GEMINI_MODEL,
-      contents: prompt,
-    });
+  // Retry Gemini API if temporary failure occurs
+  for (
+    let attempt = 0;
+    attempt <= MAX_RETRIES;
+    attempt++
+  ) {
 
+    try {
+
+      console.log(
+        `AeroMind AI: Gemini request attempt ${attempt + 1}`
+      );
+
+      const response =
+        await client.models.generateContent({
+          model: GEMINI_MODEL,
+          contents: prompt,
+        });
+
+      return {
+        status: "AI_ANALYSIS_COMPLETE",
+
+        model: GEMINI_MODEL,
+
+        analysis: response.text,
+      };
+
+    } catch (error) {
+
+      console.error(
+        "Gemini API Error:",
+        error.message
+      );
+
+      const temporary =
+        isTemporaryError(error);
+
+      // Stop if the error is not temporary
+      if (!temporary) {
+        break;
+      }
+
+      // Stop after maximum retry attempts
+      if (attempt === MAX_RETRIES) {
+        break;
+      }
+
+      const waitTime =
+        RETRY_DELAYS[attempt];
+
+      console.log(
+        `Gemini temporarily unavailable. Retrying in ${waitTime / 1000} seconds...`
+      );
+
+      await delay(waitTime);
+    }
+  }
+
+  // Graceful fallback
   return {
-    status:
-      "AI_ANALYSIS_COMPLETE",
+    status: "AI_ANALYSIS_UNAVAILABLE",
 
-    model:
-      GEMINI_MODEL,
+    model: GEMINI_MODEL,
 
-    analysis:
-      response.text,
+    message:
+      "AI analysis is temporarily unavailable because the Gemini service could not process the request. Please try again later.",
+
+    context,
   };
 }
 

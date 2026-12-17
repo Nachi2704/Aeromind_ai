@@ -804,31 +804,7 @@ input {
    LOGIN
    ===================================================== */
 
-.login-page {
-  min-height: 100vh;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 20px;
-
-  background: #f5f7fa;
-}
-
-.login-card {
-  width: min(400px, 100%);
-
-  padding: 28px;
-
-  background: #ffffff;
-
-  border: 1px solid #dce2e9;
-  border-radius: 12px;
-
-  box-shadow:
-    0 8px 30px rgba(15, 23, 42, 0.06);
-}
 
 .login-card h1 {
   margin: 0;
@@ -927,202 +903,7 @@ input {
   }
 }
 /* =====================================================
-   ROUTE MAP
-   ===================================================== */
-
-.route-map-card {
-  overflow: hidden;
-}
-
-.real-route-map {
-  width: 100%;
-  height: 390px;
-  margin-top: 8px;
-  overflow: hidden;
-  border: 1px solid #dbe1e8;
-  border-radius: 12px;
-}
-
-.real-route-map .leaflet-container {
-  width: 100%;
-  height: 100%;
-  font-family: inherit;
-}
-
-.real-route-map .leaflet-control-zoom a {
-  color: #334155;
-}
-
-.real-route-map .leaflet-popup-content {
-  margin: 10px 12px;
-  color: #334155;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.real-route-map .leaflet-popup-content strong {
-  font-size: 12px;
-}
-
-.aeromind-map-marker {
-  background: transparent;
-  border: none;
-}
-
-.aeromind-marker {
-  width: 20px;
-  height: 20px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 50%;
-}
-
-.aeromind-marker.departure {
-  background: rgba(220, 38, 38, 0.18);
-}
-
-.aeromind-marker.destination {
-  background: rgba(22, 163, 74, 0.18);
-}
-
-.aeromind-marker-dot {
-  width: 10px;
-  height: 10px;
-
-  border: 2px solid white;
-  border-radius: 50%;
-
-  box-shadow:
-    0 1px 5px rgba(15, 23, 42, 0.35);
-}
-
-.aeromind-marker.departure
-  .aeromind-marker-dot {
-  background: #dc2626;
-}
-
-.aeromind-marker.destination
-  .aeromind-marker-dot {
-  background: #16a34a;
-}
-
-.route-map-info {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 70px;
-
-  padding: 16px 10px;
-
-  border-bottom: 1px solid #e7ebef;
-}
-
-.route-map-info > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  gap: 4px;
-}
-
-.route-map-info span {
-  color: #64748b;
-
-  font-size: 10px;
-
-  text-transform: uppercase;
-
-  letter-spacing: 0.5px;
-}
-
-.route-map-info strong {
-  color: #17202b;
-
-  font-size: 16px;
-}
-
-.route-map-info small {
-  color: #64748b;
-
-  font-size: 11px;
-}
-
-.route-map-arrow {
-  color: #64748b;
-
-  font-size: 24px !important;
-}
-
-.terrain-summary {
-  display: grid;
-
-  grid-template-columns:
-    repeat(3, 1fr);
-
-  gap: 12px;
-
-  padding: 14px 0;
-}
-
-.terrain-summary > div {
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 4px;
-
-  padding: 10px 12px;
-
-  background: #f8fafc;
-
-  border: 1px solid #e2e8f0;
-
-  border-radius: 8px;
-}
-
-.terrain-summary span {
-  color: #64748b;
-
-  font-size: 10px;
-
-  text-transform: uppercase;
-
-  letter-spacing: 0.4px;
-}
-
-.terrain-summary strong {
-  color: #334155;
-
-  font-size: 12px;
-}
-
-.terrain-disclaimer {
-  margin: 0;
-
-  padding-top: 10px;
-
-  border-top: 1px solid #e7ebef;
-
-  color: #64748b;
-
-  font-size: 10px;
-
-  line-height: 1.5;
-}
-
-@media (max-width: 700px) {
-  .terrain-summary {
-    grid-template-columns: 1fr;
-  }
-
-  .route-map-info {
-    gap: 30px;
-  }
-}
+ 
 /* =====================================================
    TAF FORECAST
    ===================================================== */
@@ -8679,3 +8460,1258 @@ body {
   }
 
 }
+
+/* ===== PREMIUM AIRPORT DROPDOWN ===== */
+
+select,
+.airport-select {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 42px 11px 14px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  color: #eaf1ff;
+  background-color: #111d32;
+
+  border: 1px solid #34445f;
+  border-radius: 10px;
+
+  outline: none;
+  cursor: pointer;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  transition: border-color 0.2s ease,
+              box-shadow 0.2s ease,
+              background-color 0.2s ease;
+}
+
+select:hover,
+.airport-select:hover {
+  border-color: #5b8def;
+  background-color: #172640;
+}
+
+select:focus,
+.airport-select:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+}
+
+/* Dropdown options */
+select option,
+.airport-select option {
+  background-color: #111d32;
+  color: #eaf1ff;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px;
+}
+
+/* Disabled placeholder */
+select option:disabled {
+  color: #8997ad;
+}
+
+/* Airport selection labels */
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #aebdd3;
+  letter-spacing: 0.2px;
+}
+
+/* ===== LARGER AIRPORT DROPDOWN ===== */
+
+select,
+.airport-select {
+  width: 100%;
+  min-height: 54px;
+  padding: 13px 42px 13px 16px;
+
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  color: #eaf1ff;
+  background-color: #111d32;
+
+  border: 1px solid #34445f;
+  border-radius: 11px;
+
+  outline: none;
+  cursor: pointer;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  transition: 0.2s ease;
+}
+
+select:hover,
+.airport-select:hover {
+  border-color: #60a5fa;
+}
+
+select:focus,
+.airport-select:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.18);
+}
+
+/* Dropdown list font */
+select option,
+.airport-select option {
+  font-size: 16px;
+  font-weight: 500;
+  padding: 12px;
+  background: #111d32;
+  color: #eaf1ff;
+}
+
+/* Airport labels */
+label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+/* =====================================
+   AEROMIND AI - PREMIUM AIRPORT SELECTOR
+===================================== */
+
+.airport-select {
+  width: 100%;
+  min-height: 60px;
+  padding: 15px 48px 15px 18px;
+
+  font-family: "Inter", "Segoe UI", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+
+  color: #f1f5ff;
+
+  background:
+    linear-gradient(135deg, #172b49, #0c172b);
+
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 14px;
+
+  outline: none;
+  cursor: pointer;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  box-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  transition: all 0.25s ease;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2360a5fa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  background-repeat: no-repeat;
+  background-position: right 17px center;
+}
+
+.airport-select:hover {
+  border-color: #60a5fa;
+  background-color: #1c3558;
+
+  box-shadow:
+    0 0 0 3px rgba(59, 130, 246, 0.10),
+    0 8px 22px rgba(37, 99, 235, 0.15);
+
+  transform: translateY(-1px);
+}
+
+.airport-select:focus {
+  border-color: #3b82f6;
+
+  box-shadow:
+    0 0 0 4px rgba(59, 130, 246, 0.18),
+    0 8px 25px rgba(37, 99, 235, 0.15);
+}
+
+/* Dropdown options */
+
+.airport-select option {
+  background-color: #101e34;
+  color: #f1f5ff;
+
+  font-family: "Segoe UI", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px;
+}
+
+/* Airport field labels */
+
+.airport-label {
+  display: block;
+  margin-bottom: 10px;
+
+  color: #9db6d8;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+/* Airport selection container */
+
+.airport-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* ======================================
+   AEROMIND - PREMIUM FLIGHT SELECTOR
+====================================== */
+
+.airport-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.airport-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #a9c5e8 !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.1px;
+}
+
+.airport-label-icon {
+  font-size: 19px;
+}
+
+.airport-select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.airport-select {
+  width: 100%;
+  min-height: 64px;
+  padding: 15px 48px 15px 18px;
+
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: 0.4px;
+
+  color: #f1f6ff;
+  background: linear-gradient(135deg, #192e4c, #101d32);
+
+  border: 1px solid #385779;
+  border-radius: 14px;
+
+  cursor: pointer;
+  outline: none;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%2360a5fa' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 17px center;
+
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.16);
+
+  transition: all 0.25s ease;
+}
+
+.airport-select:hover {
+  border-color: #60a5fa;
+  background-color: #1c3558;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+  transform: translateY(-2px);
+}
+
+.airport-select:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+.airport-select option {
+  background: #101e34;
+  color: #f1f5ff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.airport-helper {
+  color: #8296b2;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.route-input-badge {
+  color: #7db8ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 9px 13px;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  border-radius: 20px;
+}
+
+.route-footer-label {
+  color: #7db8ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .airport-select {
+    min-height: 58px;
+    font-size: 16px;
+  }
+
+  .airport-label {
+    font-size: 13px !important;
+  }
+}
+
+/* ==========================================
+   AEROMIND AI - GARMIN INSPIRED MAP THEME
+========================================== */
+
+.route-map-card {
+  overflow: hidden;
+  background: #0b1422;
+  border: 1px solid #26384f;
+  border-radius: 16px;
+  color: #e8f1ff;
+}
+
+.route-map-card .card-header h2 {
+  color: #f1f6ff;
+}
+
+.route-map-card .card-header p {
+  color: #8fa6c3;
+}
+
+.route-map-card .card-header > span {
+  color: #65c8ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+/* MAP FRAME */
+
+.real-route-map {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  margin-top: 12px;
+  overflow: hidden;
+
+  background: #101b2b;
+  border: 1px solid #30445d;
+  border-radius: 12px;
+}
+
+.real-route-map .leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #101b2b;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* MAP ZOOM CONTROLS */
+
+.real-route-map .leaflet-control-zoom {
+  border: 1px solid #405671 !important;
+  border-radius: 9px !important;
+  overflow: hidden;
+}
+
+.real-route-map .leaflet-control-zoom a {
+  width: 36px !important;
+  height: 36px !important;
+  line-height: 36px !important;
+
+  color: #d9ecff !important;
+  background: #14243a !important;
+  border-bottom: 1px solid #405671 !important;
+
+  font-size: 21px !important;
+}
+
+.real-route-map .leaflet-control-zoom a:hover {
+  color: #ffffff !important;
+  background: #23466c !important;
+}
+
+/* MAP ATTRIBUTION */
+
+.real-route-map .leaflet-control-attribution {
+  color: #a8bad0 !important;
+  background: rgba(8, 18, 32, 0.85) !important;
+  font-size: 9px;
+}
+
+.real-route-map .leaflet-control-attribution a {
+  color: #73c8ff !important;
+}
+
+/* AIRPORT MARKERS */
+
+.aeromind-map-marker {
+  background: transparent;
+  border: none;
+}
+
+.aeromind-marker {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.aeromind-marker.departure {
+  background: rgba(0, 190, 255, 0.2);
+  border: 1px solid #16c9ff;
+  box-shadow: 0 0 14px rgba(0, 190, 255, 0.65);
+}
+
+.aeromind-marker.destination {
+  background: rgba(43, 230, 157, 0.2);
+  border: 1px solid #2be69d;
+  box-shadow: 0 0 14px rgba(43, 230, 157, 0.65);
+}
+
+.aeromind-marker-dot {
+  width: 9px;
+  height: 9px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+}
+
+.aeromind-marker.departure .aeromind-marker-dot {
+  background: #16c9ff;
+}
+
+.aeromind-marker.destination .aeromind-marker-dot {
+  background: #2be69d;
+}
+
+/* POPUP */
+
+.real-route-map .leaflet-popup-content-wrapper,
+.real-route-map .leaflet-popup-tip {
+  color: #edf6ff;
+  background: #14243a;
+}
+
+.real-route-map .leaflet-popup-content {
+  margin: 12px 15px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.real-route-map .leaflet-popup-content strong {
+  color: #62c8ff;
+  font-size: 15px;
+}
+
+/* AIRPORT ROUTE INFORMATION */
+
+.route-map-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 20px;
+
+  padding: 20px 12px;
+  border-bottom: 1px solid #26384f;
+}
+
+.route-map-info > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.route-map-info span {
+  color: #819bb9;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.route-map-info strong {
+  color: #f1f7ff;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.route-map-info small {
+  color: #9bb0ca;
+  font-size: 12px;
+}
+
+.route-map-arrow {
+  color: #ff35dc;
+  font-size: 28px !important;
+}
+
+/* NAVIGATION METRICS */
+
+.route-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.route-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 15px;
+  background: #132238;
+  border: 1px solid #2a405c;
+  border-radius: 10px;
+}
+
+.route-metrics span,
+.terrain-summary span {
+  color: #91a9c6;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.route-metrics strong {
+  color: #65c8ff;
+  font-size: 19px;
+}
+
+/* TERRAIN INFORMATION */
+
+.terrain-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.terrain-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 14px;
+  background: #132238;
+  border: 1px solid #2a405c;
+  border-radius: 10px;
+}
+
+.terrain-summary strong {
+  color: #e8f1ff;
+  font-size: 13px;
+}
+
+/* DISCLAIMER */
+
+.terrain-disclaimer {
+  margin: 0;
+  padding: 14px 0 4px;
+  border-top: 1px solid #26384f;
+
+  color: #8299b5;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .real-route-map {
+    height: 350px;
+  }
+
+  .route-metrics,
+  .terrain-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .route-map-info {
+    gap: 12px;
+  }
+
+  .route-map-info strong {
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   AEROMIND AI - PREMIUM AUTHENTICATION PAGE
+========================================= */
+
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 34px 5%;
+  box-sizing: border-box;
+  color: #eef6ff;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(0, 155, 255, 0.15), transparent 38%),
+    radial-gradient(ellipse at 80% 85%, rgba(0, 93, 180, 0.13), transparent 40%),
+    #071321;
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.auth-background-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(rgba(100, 180, 255, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 180, 255, 0.15) 1px, transparent 1px);
+  background-size: 55px 55px;
+  mask-image: linear-gradient(to bottom right, black, transparent 85%);
+}
+
+.auth-layout {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1500px;
+  min-height: 740px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  background: rgba(12, 29, 47, 0.76);
+  border: 1px solid rgba(130, 190, 235, 0.17);
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(20px);
+}
+
+/* LEFT BRANDING */
+
+.auth-hero {
+  position: relative;
+  padding: 42px 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 55%, rgba(0, 153, 255, 0.13), transparent 42%),
+    linear-gradient(145deg, #102b45, #091a2d 70%);
+  border-right: 1px solid rgba(130, 190, 235, 0.12);
+}
+
+.auth-brand,
+.auth-mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  color: #f4f9ff;
+}
+
+.auth-brand strong,
+.auth-mobile-brand strong {
+  color: #29c8ff;
+}
+
+.auth-brand-icon {
+  width: 47px;
+  height: 47px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(53, 204, 255, 0.7);
+  border-radius: 13px;
+  color: #48d5ff;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, rgba(27, 175, 255, 0.2), rgba(10, 77, 135, 0.15));
+  box-shadow: 0 0 24px rgba(20, 177, 255, 0.16);
+}
+
+.auth-hero-content {
+  max-width: 650px;
+  margin: 45px auto;
+  width: 100%;
+}
+
+.auth-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #78d9ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.auth-live-dot {
+  width: 8px;
+  height: 8px;
+  background: #37e4b1;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #37e4b1;
+}
+
+.auth-hero h1 {
+  margin: 25px 0 18px;
+  color: #f5f9ff;
+  font-size: clamp(37px, 4vw, 58px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  font-weight: 800;
+}
+
+.auth-hero h1 span {
+  color: #35c9ff;
+}
+
+.auth-hero-description {
+  max-width: 500px;
+  color: #9db4ca;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* RADAR VISUAL */
+
+.auth-visual {
+  position: relative;
+  width: min(100%, 420px);
+  aspect-ratio: 1.65;
+  margin: 30px auto 24px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 20px;
+  background: radial-gradient(ellipse, rgba(13, 100, 160, 0.16), rgba(5, 22, 38, 0.1) 65%);
+}
+
+.radar-circle {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border: 1px solid rgba(47, 193, 255, 0.23);
+  border-radius: 50%;
+}
+
+.radar-circle-two {
+  width: 155px;
+  height: 155px;
+}
+
+.radar-circle-three {
+  width: 95px;
+  height: 95px;
+}
+
+.radar-cross {
+  position: absolute;
+  background: rgba(65, 183, 255, 0.15);
+}
+
+.radar-cross-horizontal {
+  width: 300px;
+  height: 1px;
+}
+
+.radar-cross-vertical {
+  width: 1px;
+  height: 260px;
+}
+
+.radar-sweep {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 275deg, rgba(35, 205, 255, 0.2) 350deg, transparent 360deg);
+  animation: radarRotate 8s linear infinite;
+}
+
+@keyframes radarRotate {
+  to { transform: rotate(360deg); }
+}
+
+.radar-center {
+  position: relative;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #41d4ff;
+  border-radius: 50%;
+  color: #55d9ff;
+  font-size: 24px;
+  background: #0b2c48;
+  box-shadow: 0 0 25px rgba(34, 195, 255, 0.5);
+}
+
+.radar-point {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #48e1ff;
+  border-radius: 50%;
+  box-shadow: 0 0 13px #48e1ff;
+}
+
+.radar-point-one { top: 28%; left: 35%; }
+.radar-point-two { top: 65%; right: 33%; }
+.radar-point-three { top: 35%; right: 27%; }
+
+.radar-label {
+  position: absolute;
+  color: #6e9fbd;
+  font-size: 8px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.radar-label-top { top: 13px; }
+.radar-label-bottom { bottom: 13px; }
+
+/* FEATURE ROW */
+
+.auth-feature-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.auth-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 8px;
+  border-top: 1px solid rgba(110, 190, 235, 0.2);
+}
+
+.auth-feature-icon {
+  color: #38ccff;
+  font-size: 20px;
+}
+
+.auth-feature strong,
+.auth-feature small {
+  display: block;
+}
+
+.auth-feature strong {
+  color: #d9eaff;
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.auth-feature small {
+  color: #7795ad;
+  font-size: 9px;
+}
+
+.auth-hero-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #64829b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+/* RIGHT LOGIN PANEL */
+
+.auth-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 9%;
+  background: linear-gradient(150deg, rgba(13, 31, 50, 0.95), rgba(8, 21, 36, 0.98));
+}
+
+.auth-form-container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-mobile-brand {
+  display: none;
+}
+
+.auth-section-tag {
+  color: #39c9ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.auth-welcome h2 {
+  margin: 17px 0 10px;
+  color: #f2f7ff;
+  font-size: clamp(27px, 2.5vw, 36px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.auth-welcome p {
+  margin: 0;
+  color: #8da6bd;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* LOGIN / REGISTER SWITCH */
+
+.auth-mode {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 5px;
+  margin: 32px 0 28px;
+  border: 1px solid rgba(120, 175, 215, 0.14);
+  border-radius: 10px;
+  background: rgba(2, 13, 25, 0.55);
+}
+
+.auth-mode button {
+  padding: 12px 8px;
+  border: 0;
+  border-radius: 7px;
+  color: #829bb2;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.auth-mode button.active {
+  color: #eaf8ff;
+  background: linear-gradient(110deg, #087eb9, #1265a8);
+  box-shadow: 0 4px 16px rgba(0, 140, 220, 0.23);
+}
+
+/* FORM */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-field label {
+  display: block;
+  margin-bottom: 9px;
+  color: #b7cce0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.auth-input-wrap {
+  min-height: 53px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 15px;
+  border: 1px solid rgba(130, 177, 213, 0.2);
+  border-radius: 9px;
+  background: rgba(3, 16, 29, 0.72);
+  transition: 0.25s ease;
+}
+
+.auth-input-wrap:focus-within {
+  border-color: #22bdf3;
+  box-shadow: 0 0 0 3px rgba(34, 189, 243, 0.1);
+}
+
+.auth-input-icon {
+  color: #42bfe9;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.auth-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  height: 51px;
+  border: 0;
+  outline: 0;
+  color: #edf7ff;
+  background: transparent;
+  font-size: 13px;
+}
+
+.auth-input-wrap input::placeholder {
+  color: #526a80;
+}
+
+.auth-password-toggle {
+  border: 0;
+  padding: 7px 0 7px 5px;
+  color: #46c9f5;
+  background: transparent;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+/* ERROR */
+
+.auth-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid rgba(255, 95, 110, 0.3);
+  border-radius: 8px;
+  color: #ff9da8;
+  background: rgba(180, 35, 55, 0.12);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.auth-error span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: white;
+  background: #c64b5b;
+  font-weight: 800;
+}
+
+/* SUBMIT BUTTON */
+
+.auth-submit {
+  width: 100%;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 5px;
+  border: 1px solid rgba(89, 213, 255, 0.4);
+  border-radius: 9px;
+  color: white;
+  background: linear-gradient(105deg, #087bb5, #0870b9 55%, #075b9c);
+  box-shadow: 0 9px 25px rgba(0, 118, 190, 0.22);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.6px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.auth-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(105deg, #109bd8, #087ac4);
+  box-shadow: 0 12px 30px rgba(0, 160, 235, 0.32);
+}
+
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-submit span {
+  font-size: 20px;
+}
+
+/* SECURITY AND FOOTER */
+
+.auth-security-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  padding: 13px;
+  border: 1px solid rgba(91, 163, 207, 0.12);
+  border-radius: 8px;
+  background: rgba(30, 74, 105, 0.12);
+}
+
+.auth-security-note span {
+  color: #3ccaff;
+  font-size: 20px;
+}
+
+.auth-security-note p {
+  margin: 0;
+  color: #819db5;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.auth-panel-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 48px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(130, 180, 220, 0.12);
+  color: #617d95;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.auth-disclaimer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1500px;
+  margin: 18px auto 0;
+  color: #68839a;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .auth-page {
+    padding: 20px;
+  }
+
+  .auth-layout {
+    grid-template-columns: 1fr 0.9fr;
+    min-height: 680px;
+  }
+
+  .auth-hero {
+    padding: 32px 6%;
+  }
+
+  .auth-panel {
+    padding: 35px 7%;
+  }
+
+  .auth-feature-row {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+
+  .auth-feature {
+    padding: 7px 5px;
+  }
+}
+
+@media (max-width: 700px) {
+  .auth-page {
+    padding: 12px;
+  }
+
+  .auth-layout {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    border-radius: 17px;
+  }
+
+  .auth-hero {
+    display: none;
+  }
+
+  .auth-panel {
+    padding: 32px 23px;
+  }
+
+  .auth-mobile-brand {
+    display: flex;
+    margin-bottom: 35px;
+  }
+
+  .auth-form-container {
+    max-width: 480px;
+  }
+
+  .auth-welcome h2 {
+    font-size: 29px;
+  }
+
+  .auth-mode {
+    margin: 25px 0;
+  }
+
+  .auth-panel-footer {
+    margin-top: 30px;
+  }
+
+  .auth-disclaimer {
+    font-size: 9px;
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .auth-panel {
+    padding: 25px 17px;
+  }
+
+  .auth-brand,
+  .auth-mobile-brand {
+    font-size: 16px;
+  }
+
+  .auth-panel-footer {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep {
+    animation: none;
+  }
+
+  .auth-submit,
+  .auth-input-wrap,
+  .auth-mode button {
+    transition: none;
+  }
+}
+

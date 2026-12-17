@@ -4,6 +4,30 @@ function calculateWeatherRisk({
   departureTaf,
   destinationTaf,
 }) {
+
+  const departureAvailable = Boolean(
+    departureMetar || departureTaf
+  );
+
+  const destinationAvailable = Boolean(
+    destinationMetar || destinationTaf
+  );
+
+  if (!departureAvailable || !destinationAvailable) {
+    return {
+      status: "INSUFFICIENT_DATA",
+      score: null,
+      level: "DATA UNAVAILABLE",
+      assessment:
+        "Weather data is insufficient to calculate route risk.",
+      factors: [],
+      categories: [],
+      factorCount: 0,
+      engine: "AeroMind Weather Risk Engine",
+      version: "2.2",
+    };
+  }
+
   let score = 0;
 
   const factors = [];

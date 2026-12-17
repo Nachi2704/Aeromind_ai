@@ -439,10 +439,12 @@ function RouteMap({
           }}
         >
 
-          <TileLayer
-            attribution="&copy; OpenStreetMap contributors"
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
+          
+<TileLayer
+  attribution='&copy; OpenStreetMap contributors'
+  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+/>
+
 
 
           <RouteViewport
@@ -455,15 +457,29 @@ function RouteMap({
           />
 
 
-          <Polyline
-            positions={routeLine}
-            pathOptions={{
-              color: "#1d4ed8",
-              weight: 3,
-              dashArray: "8 8",
-              opacity: 0.9,
-            }}
-          />
+          
+{/* ROUTE GLOW */}
+<Polyline
+  positions={routeLine}
+  pathOptions={{
+    color: "#ff2bd6",
+    weight: 9,
+    opacity: 0.18,
+    lineCap: "round",
+  }}
+/>
+
+{/* MAIN FLIGHT ROUTE */}
+<Polyline
+  positions={routeLine}
+  pathOptions={{
+    color: "#ff35dc",
+    weight: 3.5,
+    opacity: 1,
+    lineCap: "round",
+  }}
+/>
+
 
 
           {/* DEPARTURE */}

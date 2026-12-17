@@ -1,22 +1,17 @@
 function buildAIContext({
   departure,
   destination,
-
-  // Current App.jsx names
   metar,
   destinationMetar,
   taf,
   destinationTaf,
-
-  // Backward-compatible names
   departureMetar,
   departureTaf,
-
   risk,
   notams = [],
   destinationNotams = [],
-
   selectedFlight,
+  alternate: alternateAirport,
   briefing,
 }) {
   if (!risk) {
@@ -34,8 +29,10 @@ function buildAIContext({
     ...(destinationNotams || []),
   ];
 
-  const alternate =
-    selectedFlight?.alternate || null;
+const alternate =
+  selectedFlight?.alternate ||
+  alternateAirport ||
+  null;
 
   const context = {
     system: {
